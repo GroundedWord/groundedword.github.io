@@ -38,8 +38,8 @@
     <p class="small-note">Free · Android 8 and newer · No account needed</p>
   </div>
   <div class="phones" aria-hidden="true">
-    <div class="phone a"><div class="screen"><img src="shots/reader.jpg" alt="" onerror="this.remove()"><div class="ph">Bible reader</div></div></div>
-    <div class="phone b"><div class="screen"><img src="shots/popup.jpg" alt="" onerror="this.remove()"><div class="ph">Word study</div></div></div>
+    <div class="phone a"><div class="screen"><img src="shots/reader.png" alt="" onerror="this.remove()"><div class="ph">Bible reader</div></div></div>
+    <div class="phone b"><div class="screen"><img src="shots/popup.png" alt="" onerror="this.remove()"><div class="ph">Word study</div></div></div>
   </div>
 </div></header>
 
@@ -111,8 +111,8 @@
       <p class="claim dark">Seminary-level study tools, completely free.</p>
     </div>
     <div class="shot"><div class="duo">
-      <div class="phone a"><div class="screen"><img src="shots/word.jpg" alt="Thayer’s open at Titus 1:1" onerror="this.remove()"><div class="ph">Word card</div></div></div>
-      <div class="phone b"><div class="screen"><img src="shots/senses.jpg" alt="δοῦλος sorted by Thayer’s senses" onerror="this.remove()"><div class="ph">Senses</div></div></div>
+      <div class="phone a"><div class="screen"><img src="shots/word.png" alt="Thayer’s open at Titus 1:1" onerror="this.remove()"><div class="ph">Word card</div></div></div>
+      <div class="phone b"><div class="screen"><img src="shots/senses.png" alt="δοῦλος sorted by Thayer’s senses" onerror="this.remove()"><div class="ph">Senses</div></div></div>
     </div></div>
   </div>
 </section>
@@ -130,7 +130,7 @@
         <li>Put it together as a paper and save it as Word or PDF</li>
       </ul>
     </div>
-    <div class="shot"><div class="phone"><div class="screen"><img src="shots/study.jpg" alt="" onerror="this.remove()"><div class="ph">In-Depth Bible Study</div></div></div></div>
+    <div class="shot"><div class="phone"><div class="screen"><img src="shots/study.png" alt="" onerror="this.remove()"><div class="ph">In-Depth Bible Study</div></div></div></div>
   </div>
 </section>
 
@@ -147,7 +147,7 @@
         <li>Share a link that opens a verse or word study right in the app</li>
       </ul>
     </div>
-    <div class="shot"><div class="phone"><div class="screen"><img src="shots/journal.jpg" alt="" onerror="this.remove()"><div class="ph">Journal</div></div></div></div>
+    <div class="shot"><div class="phone"><div class="screen"><img src="shots/journal.png" alt="" onerror="this.remove()"><div class="ph">Journal</div></div></div></div>
   </div>
 </section>
 
@@ -177,5 +177,18 @@
   <span class="copy">© 2026 Grounded Word. All rights reserved.</span>
 </div></footer>
 
+<script>
+document.querySelectorAll('.phone img').forEach(function (i) {
+  i.title = 'Tap to see it full size';
+  i.addEventListener('click', function () {
+    var b = document.createElement('div');
+    b.className = 'lightbox';
+    b.innerHTML = '<span>\u00d7</span><img alt="">';
+    b.querySelector('img').src = i.src;
+    b.addEventListener('click', function () { b.remove(); });
+    document.body.appendChild(b);
+  });
+});
+</script>
 </body>
 </html>
