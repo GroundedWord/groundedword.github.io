@@ -16,7 +16,6 @@
   a.btn { display: block; text-align: center; text-decoration: none; font-weight: 700; font-size: 18px; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
   a.open { background: #1E8A7C; color: #fff; }
   a.get { border: 3px solid #1E8A7C; color: #1E8A7C; }
-  a.read { color: #1E8A7C; display: inline-block; margin-top: 8px; }
   footer { color: #7A6A52; font-family: Georgia, serif; font-size: 14px; margin-top: 48px; }
 </style>
 </head>
@@ -29,7 +28,6 @@
   <p class="blurb" id="blurb">A Bible study app that teaches you to read, interpret and apply Scripture.</p>
   <a class="btn open" id="open" href="/">Open in Grounded Word</a>
   <a class="btn get" href="/">Get Grounded Word (Android)</a>
-  <a class="read" id="read" href="/" style="display:none"></a>
   <footer>Read, interpret and apply Scripture.</footer>
 </main>
 <script>
@@ -49,10 +47,6 @@
     show('big', w);
     show('blurb', 'Open it in the app for the lexicons, every use in the ' + (greek ? 'New' : 'Old') + ' Testament and the word steps.');
     document.title = w + ' · Grounded Word';
-    var rd = $('read');
-    rd.href = 'https://www.blueletterbible.org/lexicon/' + w.toLowerCase() + '/kjv/';
-    rd.textContent = 'See ' + w + ' on Blue Letter Bible ›';
-    rd.style.display = 'inline-block';
     fetch(greek ? 'g.json' : 'h.json').then(function (res) { return res.json(); }).then(function (d) {
       var e = d[String(parseInt(w.slice(1), 10))];
       if (e) show('sub', (greek ? 'Greek: ' : 'Hebrew: ') + e[0] + (e[1] ? ' · ' + e[1] : ''));
@@ -62,12 +56,10 @@
     show('big', r);
     show('blurb', 'Open it in the app to study the words, see linked verses and the notes.');
     document.title = r + ' · Grounded Word';
-    var rd2 = $('read');
-    rd2.href = 'https://www.biblegateway.com/passage/?search=' + encodeURIComponent(r) + '&version=BSB';
-    rd2.textContent = 'Read ' + r + ' (BSB) on BibleGateway ›';
-    rd2.style.display = 'inline-block';
   }
 })();
 </script>
 </body>
 </html>
+
+  
