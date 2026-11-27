@@ -3,6 +3,6 @@
   "target": {
     "namespace": "android_app",
     "package_name": "org.exegesis.app",
-    "sha256_cert_fingerprints": ["PASTE:THE:RELEASE:KEY:FINGERPRINT:HERE"]
+    "sha256_cert_fingerprints": ["72:69:38:F9:FE:CB:3C:47:15:5C:D3:10:8C:56:F8:27:AC:81:AE:06:09:EE:50:C4:B6:53:1F:1A:88:13:45:46"]
   }
 }]
