@@ -231,3 +231,17 @@ footer .copy { margin-left: auto; opacity: .8; }
 .drawer-panel li a:hover { background: rgba(255,255,255,.08); }
 .drawer-panel li a.on { background: rgba(157,202,89,.18); color: #fff; font-weight: 700; box-shadow: inset 3px 0 0 var(--leaf); }
 .drawer-get { display: block; text-align: center; }
+
+/* word pages: translations side by side, why it matters, voices */
+.twotr { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.twotr > div { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.twotr h3 { margin: 0; font-size: 16px; color: var(--navy); }
+.trnote { color: var(--soft); font-size: 13px; margin: 10px 0 0; }
+@media (max-width: 640px) { .twotr { grid-template-columns: 1fr; } }
+.matters { background: var(--paper); }
+.lead-u, .lead-a { font-size: 17px; line-height: 1.65; }
+.lead-u b, .lead-a b { color: var(--navy); }
+.voice { margin: 16px 0; padding: 16px 20px; background: #fff; border-left: 4px solid var(--blue); border-radius: 0 14px 14px 0; }
+.voice p { margin: 0; font-family: var(--serif); font-size: 19px; line-height: 1.55; color: var(--navy); }
+.voice cite { display: block; margin-top: 8px; font-style: normal; font-weight: 700; font-size: 14px; color: var(--blue-dk); }
+.voice cite span { font-weight: 400; color: var(--soft); }
