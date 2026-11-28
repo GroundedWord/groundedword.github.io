@@ -9,7 +9,7 @@
 <meta property="og:site_name" content="Grounded Word">
 <meta property="og:title" content="Grounded Word">
 <meta property="og:description" content="Dig deeper into Scripture.">
-<meta property="og:image" content="https://groundedword.github.io/social.png">
+<meta property="og:image" content="https://groundedword.com/social.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>
   :root { --navy: #042C53; --navy2: #0A3B6C; --sky: #A9CCF2; --mist: #E6F1FB; --blue: #378ADD; --blue-dk: #185FA5; --leaf: #9DCA59; --leaf-dk: #5E8F2A; --ink: #10243A; --soft: #5B7088; }
@@ -67,7 +67,8 @@
   function $(id) { return document.getElementById(id); }
   function show(id, text) { $(id).textContent = text; }
   // Open in the app (Chrome on Android); without the app it falls back to the home page
-  var here = location.host + location.pathname + location.search;
+  // v3.32.121.103: always the old address, so every copy of the app opens it (copies before .103 know only that one; .103 knows both)
+  var here = 'groundedword.github.io' + location.pathname + location.search;
   $('open').href = 'intent://' + here + '#Intent;scheme=https;package=org.exegesis.app;S.browser_fallback_url=' +
       encodeURIComponent(location.origin + '/') + ';end';
   if (/^[GH]\d{1,5}$/.test(w)) {
