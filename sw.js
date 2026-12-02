@@ -4,7 +4,7 @@
    Change VERSION whenever bible/index.html or menu.js changes, so installed copies pick up the new page. */
 var VERSION = 'gw-2026-12-02a';
 var SHELL = 'shell-' + VERSION;
-var DATA = 'data-v1';
+var DATA = 'data-v1';          // Bible books and word files already read (kept between versions, trimmed to the newest)
 var SHELL_FILES = ['/bible/', '/menu.js', '/logo.png', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 var DATA_MAX = 160;
 
@@ -18,6 +18,7 @@ self.addEventListener('activate', function (e) {
   }).then(function () { return self.clients.claim(); }));
 });
 
+// the network, but give up after a few seconds on a weak signal and use the saved copy if there is one
 function fresh(req, cacheName, wait) {
   return caches.open(cacheName).then(function (c) {
     var saved = c.match(req, { ignoreSearch: req.mode === 'navigate' });
@@ -40,7 +41,7 @@ self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
-  if (url.origin !== location.origin) return;
+  if (url.origin !== location.origin) return;          // other sites go straight to the network
   if (req.mode === 'navigate') { e.respondWith(fresh(req, SHELL, 4000)); return; }
   if (/^\/v\/(bsb|w|f|l)\//.test(url.pathname)) { e.respondWith(fresh(req, DATA, 6000)); return; }
   if (SHELL_FILES.indexOf(url.pathname) >= 0 || /^\/icons\//.test(url.pathname)) { e.respondWith(fresh(req, SHELL, 4000)); return; }
