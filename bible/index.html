@@ -87,7 +87,16 @@
   .lexb .arr, .sw .arr { font-size: 10px; margin-left: 3px; }
   .xb { width: 40px; height: 40px; justify-content: center; padding: 0 !important; font-size: 18px !important; }
   .cbody { flex: 1; overflow: auto; margin: 0 10px; padding: 8px 12px; border: 1px solid var(--stroke); border-radius: 12px; background: var(--card); font: 17px/1.55 Roboto, Arial, sans-serif; color: var(--ink); white-space: pre-wrap; overscroll-behavior: contain; }
+  .cbody { white-space: normal; }
+  .cbody .lp { margin: 0 0 10px; }
   .cbody .cite { color: var(--red); font-weight: 700; }
+  .cbody a.r.here { color: var(--red); font-weight: 700; }
+  .mk { display: inline-block; min-width: .95em; padding: 0 5px; margin-right: 4px; border-radius: 4px; color: #fff; font: 700 .84em Roboto, Arial, sans-serif; text-align: center; line-height: 1.25; vertical-align: 1px; }
+  .mk.l0 { background: none; color: #0B5D2E; padding: 0; }
+  body.night .mk.l0, body.black .mk.l0 { color: #3DDC84; }
+  .mk.l1 { background: var(--m1); border-radius: 999px; font-size: .78em; }
+  .mk.l2 { background: var(--m2); } .mk.l3 { background: var(--m3); } .mk.l4 { background: var(--m4); }
+  body.paper { --m1:#1B2A5E; --m2:#1F6B4A; --m3:#5B3F94; --m4:#1F6E6E; }
   .cbody a.r { color: var(--gold); text-decoration: underline; cursor: pointer; }
   .cbody .cite a.r { color: var(--red); }
   .cbody a.r.here { font-weight: 700; }
@@ -249,6 +258,8 @@
   }
   function word(code) { return chunk(lex, 'w', code); }
   function found(code) { return chunk(fnd, 'f', code); }
+  var lexd = {};
+  function lexDoc(code) { return chunk(lexd, 'l', code); }
   var ask = 0;          // the newest request wins; older replies are ignored
   function save() { store('gw-place', cur.b + '.' + cur.c); }
   function load() { var s = store('gw-place'); if (s) { var p = s.split('.'); return { b: +p[0], c: +p[1], v: 0 }; } return null; }
@@ -386,68 +397,52 @@
   $('pkVeil').onclick = closePicker;
 
   // ================= the word card =================
-  var REFS = new RegExp('\\b((?:[1-3] )?(?:' + BOOKS.concat(['Psalm']).map(function (b) { return b.replace(/ /g, '\\s'); }).sort(function (a, b) { return b.length - a.length; }).join('|') + '))\\s(\\d{1,3}):(\\d{1,3})', 'g');
   var W = null;          // the open word: {el, code, e, ref, lexKey}
-  function lexList(code, e) {
-    var heb = code.charAt(0) === 'H', out = [];
-    if (heb) { if (e.x) out.push(['x', 'BDB']); }
-    else { if (e.x) out.push(['x', 'Thayer’s']); if (e.a) out.push(['a', 'Abbott-Smith']); }
+  function lexList(code, le) {
+    var out = []; le = le || {};
+    if (code.charAt(0) === 'H') { if (le.t) out.push(['t', 'BDB']); }
+    else { if (le.t) out.push(['t', 'Thayer’s']); if (le.a) out.push(['a', 'Abbott-Smith']); }
     return out;
   }
-  // the part of the entry that cites the verse: the last paragraph that names it, cut to its own lettered or numbered part
-  function citedRange(t, refText, alt) {
-    var at = t.lastIndexOf(refText); if (at < 0 && alt) { var m = t.match(alt); if (m) at = t.lastIndexOf(m[0]); }
-    if (at < 0) return null;
-    var ps = t.lastIndexOf('\n', at) + 1, pe = t.indexOf('\n', at); if (pe < 0) pe = t.length;
-    var para = t.slice(ps, pe), rel = at - ps;
-    var mk = /(?<=^|[.;:)”] )((?:[a-z]|\d{1,2}|[α-ω]{1,2})\. )(?=["“(A-Za-zͰ-Ͽἀ-῿])/g, mm, st = 0, en = para.length;
-    while ((mm = mk.exec(para))) { if (mm.index <= rel) st = mm.index; else { en = mm.index; break; } }
-    st += ps; en += ps;
-    if (en - st > 500) {          // one long paragraph with no parts: keep the phrase the verse is cited for, up to the next phrase
-      var bd = /[;.:]\s+(?=[a-z\u03b1-\u03c9\u1f00-\u1fff(])/g, q2, s2 = st, e2 = en, after = at + refText.length;
-      bd.lastIndex = st;
-      while ((q2 = bd.exec(t)) && q2.index < en) { if (q2.index < at) s2 = q2.index + q2[0].length; else if (q2.index >= after) { e2 = q2.index + 1; break; } }
-      st = s2; en = e2;
-    }
-    return [st, en];
-  }
-  // the app's way: the verse belongs to one sense of the lexicon's tree (Senses.java); that sense, up to the next one, is the cited part
-  function senseRange(t, lexT, pk) {
-    if (!lexT || lexT.m[pk] == null) return null;
-    var want = lexT.m[pk], flat = [];
-    (function walk(l) { l.forEach(function (n) { if (n.n !== 0 && n.n < 800) flat.push(n); if (n.s) walk(n.s); }); })(lexT.t);
-    var from = 0, at = [];
-    flat.forEach(function (n) {
-      var k = (n.k || '').trim(), i = -1;
-      if (k) { var re = new RegExp(k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+')); var m = re.exec(t.slice(from)); if (m) i = from + m.index; }
-      at.push(i); if (i >= 0) from = i + 1;
-    });
-    for (var j = 0; j < flat.length; j++) if (flat[j].n === want) {
-      if (at[j] < 0) return null;
-      var end = t.length; for (var q = j + 1; q < flat.length; q++) if (at[q] > at[j]) { end = at[q]; break; }
-      return [at[j], end];
-    }
-    return null;
-  }
   function renderEntry() {
-    var e = W.e, key = W.lexKey, t = (e[key] || '').replace(/^\n+|\s+$/g, ''), refText = W.ref, v = W.v;
-    var alt = cur.b === 19 ? new RegExp('Psalm\\s' + cur.c + ':' + v + '(?![0-9])') : null;
-    var fe = W.fe || {}, lexT = fe[key === 'x' ? 't' : key];
-    var r = senseRange(t, lexT, cur.b * 1000000 + cur.c * 1000 + (+v)) || citedRange(t, refText, alt);
-    function links(s) {
-      return esc(s).replace(REFS, function (all, bk, c, vv) {
-        var name = bk.replace(/\s+/g, ' '); if (name === 'Psalm') name = 'Psalms';
-        var bi = BOOKS.indexOf(name) + 1; if (!bi) return all;
-        var here = bi === cur.b && +c === cur.c && +vv === +v;
-        return '<a class="r' + (here ? ' here' : '') + '" data-b="' + bi + '" data-c="' + c + '" data-v="' + vv + '">' + all + '</a>';
-      });
+    var doc = W.le[W.lexKey], t = doc.s, P = doc.p, L = doc.l, pk = cur.b * 1000000 + cur.c * 1000 + (+W.v);
+    var mk = doc.m[pk] || [], cut = mk.indexOf(-1), reds = [], hots = [];
+    for (var i = 0; i < (cut < 0 ? mk.length : cut); i += 2) reds.push([mk[i], mk[i + 1]]);
+    if (cut >= 0) for (i = cut + 1; i < mk.length; i += 2) hots.push([mk[i], mk[i + 1]]);
+    var out = [], first = true;
+    for (var pi = 0; pi < P.length; pi += 5) {
+      var ps = P[pi], pe = P[pi + 1], lv = P[pi + 2], ll = P[pi + 3], line = P[pi + 4];
+      // every place a style starts or stops inside this paragraph
+      var cuts = [ps, pe], spans = [];
+      function add(a, b, k, x) { a = Math.max(a, ps); b = Math.min(b, pe); if (b > a) { spans.push([a, b, k, x]); cuts.push(a, b); } }
+      if (lv >= 0 && ll > 0) add(ps, ps + ll, 'lab');
+      for (var j = 0; j < L.length; j += 5) if (L[j + 1] > ps && L[j] < pe) add(L[j], L[j + 1], 'ref', j);
+      reds.forEach(function (r) { add(r[0], r[1], 'red'); });
+      hots.forEach(function (h) { add(h[0], h[1], 'hot'); });
+      cuts = cuts.filter(function (x, i2, arr) { return arr.indexOf(x) === i2; }).sort(function (x, y) { return x - y; });
+      var html = '';
+      for (var c = 0; c + 1 < cuts.length; c++) {
+        var a = cuts[c], b = cuts[c + 1], seg = esc(t.slice(a, b)), isLab = false, ref = -1, red = false, hot = false;
+        spans.forEach(function (sp) { if (sp[0] <= a && sp[1] >= b) { if (sp[2] === 'lab') isLab = true; else if (sp[2] === 'ref') ref = sp[3]; else if (sp[2] === 'red') red = true; else hot = true; } });
+        if (isLab) { html += '<span class="mk l' + Math.min(4, lv) + '">' + seg + '</span>'; continue; }
+        if (ref >= 0) seg = '<a class="r' + (hot ? ' here' : '') + '" data-b="' + L[ref + 2] + '" data-c="' + L[ref + 3] + '" data-v="' + L[ref + 4] + '"' + (hot && first ? ' id="hot"' : '') + '>' + seg + '</a>';
+        if (hot && ref >= 0) first = false;
+        if (red || (hot && ref < 0)) seg = '<b class="cite">' + seg + '</b>';
+        html += seg;
+      }
+      var ind = line >= 0 ? Math.max(0, line - doc.n) * 18 : 0;
+      out.push('<p class="lp" style="margin-left:' + ind + 'px">' + html + '</p>');
     }
-    var html = r ? links(t.slice(0, r[0])) + '<span class="cite" id="cite">' + links(t.slice(r[0], r[1])) + '</span>' + links(t.slice(r[1])) : links(t);
-    var lbl = lexList(W.code, e).filter(function (x) { return x[0] === key; })[0];
-    var note = r ? '' : '<span class="gl">' + esc((lbl ? lbl[1] : 'This lexicon') + ' does not name ' + refText + '. Here is the whole entry.') + '</span>';
-    $('sBody').innerHTML = note + html;
+    var lbl = lexList(W.code, W.le).filter(function (x) { return x[0] === W.lexKey; })[0];
+    var note = hots.length ? '' : '<p class="gl">' + esc((lbl ? lbl[1] : 'This lexicon') + ' does not name ' + W.ref + '. Here is the whole entry.') + '</p>';
+    $('sBody').innerHTML = note + out.join('');
     $('sBody').scrollTop = 0;
-    var c = $('cite'); if (c) $('sBody').scrollTop = Math.max(0, c.offsetTop - $('sBody').offsetTop - 6);
+    var h = $('hot'), top = $('sBody').querySelector('.cite') || h;
+    if (top) {
+      var y = top.getBoundingClientRect().top - $('sBody').getBoundingClientRect().top;
+      if (h) { var yh = h.getBoundingClientRect().top - $('sBody').getBoundingClientRect().top; if (yh - y > $('sBody').clientHeight * 0.7) y = yh - $('sBody').clientHeight * 0.4; }
+      $('sBody').scrollTop = Math.max(0, y - 8);
+    }
     $('sLexBtn').innerHTML = esc(lbl ? lbl[1] : '') + '<span class="arr">▼</span>';
   }
   function open(w) {
@@ -467,14 +462,14 @@
     $('sheet').classList.add('open');
     var me = W;
     var fp = found(code).catch(function () { return null; });
-    Promise.all([word(code), fp]).then(function (both) {
-      var e = both[0]; me.fe = both[1];
+    Promise.all([word(code), lexDoc(code).catch(function () { return null; })]).then(function (both) {
+      var e = both[0]; me.le = both[1] || {};
       if (W !== me) return;
       if (!e) { $('sBody').textContent = 'This word is not in the lexicons here.'; return; }
       W.e = e;
       if (e.o) $('sOrig').textContent = e.o;
       $('sMeta').textContent = code + (e.t ? ' · ' + e.t : '');
-      var list = lexList(code, e);
+      var list = lexList(code, me.le);
       if (!list.length) { $('sBody').textContent = (e.g || ''); return; }
       var want = store('gw-lex-' + code.charAt(0));
       W.lexKey = list.some(function (x) { return x[0] === want; }) ? want : list[0][0];
@@ -500,7 +495,7 @@
   $('sLexBtn').onclick = function (ev) {
     ev.stopPropagation();
     if (!$('menu').hidden) { $('menu').hidden = true; return; }
-    popMenu(this, lexList(W.code, W.e).map(function (x) { return [x[0], x[1], x[0] === W.lexKey]; }), function (k) { W.lexKey = k; store('gw-lex-' + W.code.charAt(0), k); renderEntry(); });
+    popMenu(this, lexList(W.code, W.le).map(function (x) { return [x[0], x[1], x[0] === W.lexKey]; }), function (k) { W.lexKey = k; store('gw-lex-' + W.code.charAt(0), k); renderEntry(); });
   };
   $('sBody').addEventListener('click', function (ev) {
     var a = ev.target.closest('a.r'); if (!a) return;
