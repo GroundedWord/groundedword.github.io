@@ -101,7 +101,7 @@
       for (var i = 0; i < BOOKS.length; i++) if (BOOKS[i].toLowerCase() === name) bi = i;
       if (bi >= 0) ref = { b: bi + 1, c: m[2], v: m[3], text: BOOKS[bi] + ' ' + m[2] + ':' + m[3] };
     }
-    fetch('data/' + w.charAt(0) + Math.floor(num / 500) + '.json').then(function (res) { return res.json(); }).then(function (d) {
+    fetch('w/' + w.charAt(0) + Math.floor(num / 100) + '.json').then(function (res) { return res.json(); }).then(function (d) {
       var e = d[String(num)];
       if (!e) return;
       if (e.o) show('big', e.o);
