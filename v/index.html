@@ -114,11 +114,11 @@
       if (ref) {
         var re = new RegExp('(?:^|[^0-9] )' + ref.text.replace(/ /g, '\\s').replace(':', ':') + '(?![0-9])');
         var alt = ref.b === 19 ? new RegExp('Psalm\\s' + ref.c + ':' + ref.v + '(?![0-9])') : null;
-        for (var k = 0; k < paras.length && !pick; k++) if (re.test(paras[k]) || (alt && alt.test(paras[k]))) pick = paras[k];
+        for (var k = 0; k < paras.length; k++) if (re.test(paras[k]) || (alt && alt.test(paras[k]))) pick = paras[k];          // the last place it is cited: the meanings come after the list of forms
       }
       var t = pick || paras[0] || '';
       if (pick) {
-        var at = Math.max(0, t.indexOf(ref.text));
+        var at = Math.max(0, t.lastIndexOf(ref.text));
         // the part of the sense that cites the verse: from its label (a. b. 1. \u03b2.) to the next label
         var mk = /(?<=^|[.;:)\u201d] )((?:[a-z]|\d{1,2}|[\u03b1-\u03c9]{1,2})\. )(?=["\u201c(A-Za-z\u0370-\u03ff\u1f00-\u1fff])/g, mm, st = 0, en = t.length;
         while ((mm = mk.exec(t))) { var p = mm.index; if (p <= at) st = p; else { en = p; break; } }
