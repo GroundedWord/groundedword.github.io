@@ -1,0 +1,24 @@
+{
+  "id": "/bible/",
+  "name": "Grounded Word",
+  "short_name": "Grounded Word",
+  "description": "Read the Berean Standard Bible and tap any word to see the Greek or Hebrew and what Thayer's, Abbott-Smith or BDB says about it in that verse.",
+  "start_url": "/bible/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F3F7FC",
+  "theme_color": "#123A70",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["books", "education", "reference"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Word of the day", "url": "/daily.html", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
