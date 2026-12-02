@@ -437,10 +437,13 @@
     var note = hots.length ? '' : '<p class="gl">' + esc((lbl ? lbl[1] : 'This lexicon') + ' does not name ' + W.ref + '. Here is the whole entry.') + '</p>';
     $('sBody').innerHTML = note + out.join('');
     $('sBody').scrollTop = 0;
-    var h = $('hot'), top = $('sBody').querySelector('.cite') || h;
+    var h = $('hot'), top = h;
+    if (h) {          // the red wording that leads to the verse: the closest red run before it (not the sense heading far above)
+      var cs = $('sBody').querySelectorAll('.cite');
+      for (var ci = 0; ci < cs.length; ci++) { if (cs[ci].contains(h)) continue; if (cs[ci].compareDocumentPosition(h) & 4) top = cs[ci]; }
+    } else top = $('sBody').querySelector('.cite');
     if (top) {
       var y = top.getBoundingClientRect().top - $('sBody').getBoundingClientRect().top;
-      if (h) { var yh = h.getBoundingClientRect().top - $('sBody').getBoundingClientRect().top; if (yh - y > $('sBody').clientHeight * 0.7) y = yh - $('sBody').clientHeight * 0.4; }
       $('sBody').scrollTop = Math.max(0, y - 8);
     }
     $('sLexBtn').innerHTML = esc(lbl ? lbl[1] : '') + '<span class="arr">▼</span>';
