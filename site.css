@@ -245,3 +245,12 @@ footer .copy { margin-left: auto; opacity: .8; }
 .voice p { margin: 0; font-family: var(--serif); font-size: 19px; line-height: 1.55; color: var(--navy); }
 .voice cite { display: block; margin-top: 8px; font-style: normal; font-weight: 700; font-size: 14px; color: var(--blue-dk); }
 .voice cite span { font-weight: 400; color: var(--soft); }
+
+/* sample lessons */
+.q { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 18px; margin:14px 0; }
+.q p { margin:0 0 8px; }
+.q ol, .q ul { margin:6px 0 8px; }
+.q details { margin-top:6px; }
+.q summary { cursor:pointer; color:var(--blue-dk); font-weight:700; font-size:14px; }
+.sortq li { margin:8px 0; }
+.gbox { background:var(--paper); border-radius:10px; padding:10px 14px; font-size:16px; white-space:pre-wrap; overflow-x:auto; }
