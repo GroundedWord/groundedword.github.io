@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="only light">
 <title>Grounded Word</title>
 <meta name="description" content="Shared from Grounded Word. Dig deeper into Scripture.">
@@ -18,7 +18,7 @@
   body { background: radial-gradient(120% 80% at 50% 0%, var(--navy2) 0%, var(--navy) 60%, #021A33 100%); color: var(--ink);
          font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; min-height: 100vh; }
   main { max-width: 560px; margin: 0 auto; padding: 28px 18px 40px; }
-  header { text-align: center; color: var(--mist); padding: 8px 0 22px; }
+  header { text-align: center; color: var(--mist); padding: calc(8px + env(safe-area-inset-top)) 0 22px; }
   header img { width: 96px; height: 96px; display: block; margin: 0 auto; border-radius: 22px; box-shadow: 0 10px 24px rgba(0,0,0,.4), 0 0 0 1px rgba(230,241,251,.18); }
   header .name { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 30px; margin-top: 10px; letter-spacing: .01em; }
   header .tag { color: var(--leaf); font-size: 15px; margin-top: 4px; letter-spacing: .04em; }
@@ -47,6 +47,13 @@
   .more { display: inline-block; margin: 0 0 18px; color: var(--blue-dk); font-weight: 600; text-decoration: none; }
   [hidden] { display: none !important; }
 </style>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#123A70">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Grounded Word">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 </head>
 <body>
 <main>
@@ -171,6 +178,10 @@
     document.title = r + ' · Grounded Word';
   }
 })();
+</script>
+<script>
+  // installs as an app (manifest + service worker); the page works the same without it
+  if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
 </script>
 </body>
 </html>
