@@ -38,6 +38,14 @@
   a.get:active { text-decoration: underline; }
   .verse { text-align: center; color: var(--sky); font-family: Georgia, serif; font-style: italic; font-size: 15px; margin: 26px 10px 0; line-height: 1.5; }
   .verse b { display: block; font-style: normal; font-weight: normal; color: var(--leaf); font-size: 13px; margin-top: 4px; letter-spacing: .05em; }
+  .vbox { background: var(--mist); border-left: 4px solid var(--leaf); border-radius: 0 12px 12px 0; padding: 12px 14px; margin: 4px 0 16px; font-family: Georgia, serif; font-size: 18px; line-height: 1.5; color: var(--navy); }
+  .vbox .hl { background: #FFF1B8; border-radius: 4px; padding: 0 3px; }
+  .vbox cite { display: block; font-family: inherit; font-style: normal; font-size: 13px; color: var(--blue-dk); font-weight: 700; margin-top: 6px; }
+  .lex { font-size: 15.5px; line-height: 1.6; color: var(--ink); margin: 0 0 18px; }
+  .lex .lh { display: block; color: var(--blue-dk); font-weight: 700; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px; }
+  .lex b { background: #E3F0D2; border-radius: 3px; padding: 0 2px; }
+  .more { display: inline-block; margin: 0 0 18px; color: var(--blue-dk); font-weight: 600; text-decoration: none; }
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -51,6 +59,9 @@
     <div class="label" id="label">Shared from Grounded Word</div>
     <h1 id="big">Grounded Word</h1>
     <p class="sub" id="sub"></p>
+    <div class="vbox" id="vbox" hidden><span id="vtext"></span><cite id="vref"></cite></div>
+    <p class="lex" id="lex" hidden><span class="lh" id="lexh"></span><span id="lext"></span></p>
+    <a class="more" id="more" hidden href="#">Read the full word study &rsaquo;</a>
     <p class="blurb" id="blurb">A Bible study app that helps you read Scripture carefully, understand what it means, and live it.</p>
     <div class="actions">
       <a class="open" id="open" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#9DCA59"/><path d="M10 7.5 L15 12 L10 16.5" stroke="#042C53" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Open in the app</a>
@@ -72,15 +83,73 @@
   $('open').href = 'intent://' + here + '#Intent;scheme=https;package=org.exegesis.app;S.browser_fallback_url=' +
       encodeURIComponent(location.origin + '/') + ';end';
   if (/^[GH]\d{1,5}$/.test(w)) {
-    var greek = w.charAt(0) === 'G';
+    var greek = w.charAt(0) === 'G', num = parseInt(w.slice(1), 10);
     show('label', 'A word study shared from Grounded Word');
     show('big', w);
-    show('blurb', 'Open it in the app for the lexicons, every use in the ' + (greek ? 'New' : 'Old') + ' Testament and the word steps.');
+    show('blurb', 'Open it in Grounded Word for every lexicon, every use in the ' + (greek ? 'New' : 'Old') + ' Testament, and the senses chart.');
     document.title = w + ' · Grounded Word';
-    fetch(greek ? 'g.json' : 'h.json').then(function (res) { return res.json(); }).then(function (d) {
-      var e = d[String(parseInt(w.slice(1), 10))];
-      if (e) show('sub', (greek ? 'Greek: ' : 'Hebrew: ') + e[0] + (e[1] ? ' · ' + e[1] : ''));
+    // v3.32.121.106: the word, the verse it was studied in, and the lexicon where that verse is cited
+    var BOOKS = ['Genesis','Exodus','Leviticus','Numbers','Deuteronomy','Joshua','Judges','Ruth','1 Samuel','2 Samuel','1 Kings','2 Kings','1 Chronicles','2 Chronicles','Ezra','Nehemiah','Esther','Job','Psalms','Proverbs','Ecclesiastes','Song of Solomon','Isaiah','Jeremiah','Lamentations','Ezekiel','Daniel','Hosea','Joel','Amos','Obadiah','Jonah','Micah','Nahum','Habakkuk','Zephaniah','Haggai','Zechariah','Malachi','Matthew','Mark','Luke','John','Acts','Romans','1 Corinthians','2 Corinthians','Galatians','Ephesians','Philippians','Colossians','1 Thessalonians','2 Thessalonians','1 Timothy','2 Timothy','Titus','Philemon','Hebrews','James','1 Peter','2 Peter','1 John','2 John','3 John','Jude','Revelation'];
+    var PAGES = {G1401:'doulos',G2588:'kardia',G5485:'charis',G1515:'eirene',G5590:'psyche',G1343:'dikaiosune',H1897:'hagah',G26:'agape',G4102:'pistis',G3056:'logos',G1577:'ekklesia',G3341:'metanoia',G1680:'elpis',G2098:'euangelion',H2617:'chesed',H7965:'shalom',H8451:'torah'};
+    if (PAGES[w]) { $('more').href = '/words/' + PAGES[w] + '.html'; $('more').hidden = false; }
+    var esc = function (t) { return t.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); };
+    var ref = null;
+    var m = r.replace(/\+/g, ' ').match(/^(.+?)\s+(\d+):(\d+)/);
+    if (m) {
+      var name = m[1].trim().toLowerCase(), bi = -1;
+      if (name === 'psalm') name = 'psalms';
+      for (var i = 0; i < BOOKS.length; i++) if (BOOKS[i].toLowerCase() === name) bi = i;
+      if (bi >= 0) ref = { b: bi + 1, c: m[2], v: m[3], text: BOOKS[bi] + ' ' + m[2] + ':' + m[3] };
+    }
+    fetch('data/' + w.charAt(0) + Math.floor(num / 500) + '.json').then(function (res) { return res.json(); }).then(function (d) {
+      var e = d[String(num)];
+      if (!e) return;
+      if (e.o) show('big', e.o);
+      var g = (e.g || '').replace(/\s*\([^)]*$/, '');
+      show('sub', (e.t ? e.t + ' · ' : '') + w + (g ? ' · “' + g + '”' : ''));
+      document.title = (e.o || w) + ' (' + (e.t || w) + ') · Grounded Word';
+      var src = greek ? 'Thayer’s' : 'Brown-Driver-Briggs';
+      var paras = (e.x || '').split(/\n+/).filter(function (p) { return p.trim(); });
+      var pick = null;
+      if (ref) {
+        var re = new RegExp('(?:^|[^0-9] )' + ref.text.replace(/ /g, '\\s').replace(':', ':') + '(?![0-9])');
+        var alt = ref.b === 19 ? new RegExp('Psalm\\s' + ref.c + ':' + ref.v + '(?![0-9])') : null;
+        for (var k = 0; k < paras.length && !pick; k++) if (re.test(paras[k]) || (alt && alt.test(paras[k]))) pick = paras[k];
+      }
+      var t = pick || paras[0] || '';
+      if (pick) {
+        var at = Math.max(0, t.indexOf(ref.text));
+        // the part of the sense that cites the verse: from its label (a. b. 1. \u03b2.) to the next label
+        var mk = /(?<=^|[.;:)\u201d] )((?:[a-z]|\d{1,2}|[\u03b1-\u03c9]{1,2})\. )(?=["\u201c(A-Za-z\u0370-\u03ff\u1f00-\u1fff])/g, mm, st = 0, en = t.length;
+        while ((mm = mk.exec(t))) { var p = mm.index; if (p <= at) st = p; else { en = p; break; } }
+        var piece = t.slice(st, en).trim();
+        if (piece.length > 900) { var rel = at - st, from = Math.max(0, rel - 450); piece = (from > 0 ? '… ' : '') + piece.slice(from, rel + 300) + '…'; }
+        t = piece;
+        show('lexh', src + ' · where ' + ref.text + ' is cited');
+        $('lext').innerHTML = esc(t).split(esc(ref.text)).join('<b>' + esc(ref.text) + '</b>');
+        $('lex').hidden = false;
+      } else if (!ref) {
+        if (t.length > 600) t = t.slice(0, 600) + '…';
+        show('lexh', src);
+        show('lext', t);
+        $('lex').hidden = false;
+      }
     }).catch(function () {});
+    if (ref) {
+      fetch('bsb/' + ref.b + '.json').then(function (res) { return res.json(); }).then(function (bk) {
+        var raw = bk[ref.c] && bk[ref.c][ref.v];
+        if (!raw) return;
+        var html = esc(raw).replace(/([^{}]*?)\{(\d+)\}/g, function (all, ph, n) {
+          if (parseInt(n, 10) !== num) return ph;
+          var sp = ph.match(/^(\s*)(.*)$/);
+          return sp[1] + '<span class="hl">' + sp[2] + '</span>';
+        });
+        html = html.replace(/^[\s\u201c\u2018"]+|[\s\u201d\u2019"]+$/g, '');
+        $('vtext').innerHTML = '“' + html + '”';
+        show('vref', ref.text + ' · Berean Standard Bible');
+        $('vbox').hidden = false;
+      }).catch(function () {});
+    }
   } else if (/^(wcf|wlc|wsc|hc|bc|cd)-[0-9.]+$/i.test(q.get('c') || '')) {
     var c = q.get('c').toLowerCase(), src = c.split('-')[0], at = c.split('-')[1];
     var names = { wcf: 'Westminster Confession ' + at, wlc: 'Westminster Larger Catechism Q' + at, wsc: 'Westminster Shorter Catechism Q' + at,
