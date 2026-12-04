@@ -256,6 +256,9 @@ footer .copy { margin-left: auto; opacity: .8; }
 .gbox { background:var(--paper); border-radius:10px; padding:10px 14px; font-size:16px; white-space:pre-wrap; overflow-x:auto; }
 
 /* word pages v2 */
+.matters h3.wm { font-size: 18px; color: var(--navy); margin: 22px 0 6px; }
+.askq { margin: 6px 0 0; padding-left: 22px; }
+.askq li { margin: 6px 0; line-height: 1.5; }
 .word-head h1 { font-size: 20px; font-weight: 600; margin: 6px 0 0; color: var(--sky); font-family: inherit; }
 .answer { background: var(--mist); border-radius: 14px; padding: 16px 20px; margin: 0 0 8px; }
 .answer p { margin: 0 0 6px; font-size: 18px; line-height: 1.55; }
