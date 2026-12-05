@@ -45,6 +45,9 @@
   .lex .lh { display: block; color: var(--blue-dk); font-weight: 700; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px; }
   .lex b { background: #E3F0D2; border-radius: 3px; padding: 0 2px; }
   .more { display: inline-block; margin: 0 0 18px; color: var(--blue-dk); font-weight: 600; text-decoration: none; }
+  .note { font-family: Georgia, "Times New Roman", serif; font-size: 18px; line-height: 1.6; color: var(--ink); margin: 6px 0 18px; }
+  .note p { margin: 0 0 12px; }
+  .by { color: var(--soft); font-size: 14px; margin: -4px 0 12px; }
   [hidden] { display: none !important; }
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
@@ -67,6 +70,8 @@
     <h1 id="big">Grounded Word</h1>
     <p class="sub" id="sub"></p>
     <div class="vbox" id="vbox" hidden><span id="vtext"></span><cite id="vref"></cite></div>
+    <p class="by" id="by" hidden></p>
+    <div class="note" id="note" hidden></div>
     <p class="lex" id="lex" hidden><span class="lh" id="lexh"></span><span id="lext"></span></p>
     <a class="more" id="more" hidden href="#">Read the full word study &rsaquo;</a>
     <p class="blurb" id="blurb">A Bible study app that helps you read Scripture carefully, understand what it means, and live it.</p>
@@ -89,6 +94,9 @@
   var here = 'groundedword.github.io' + location.pathname + location.search;
   $('open').href = 'intent://' + here + '#Intent;scheme=https;package=org.exegesis.app;S.browser_fallback_url=' +
       encodeURIComponent(location.origin + '/') + ';end';
+  // a journal entry, devotion or note someone shared (#n=…: never sent to the server). Open in the app takes it to their Shared with me.
+  var nm = /[#&]n=([A-Za-z0-9_\-]+)/.exec(location.hash);
+  if (nm) { shared(nm[1]); return; }
   if (/^[GH]\d{1,5}$/.test(w)) {
     var greek = w.charAt(0) === 'G', num = parseInt(w.slice(1), 10);
     show('label', 'A word study shared from Grounded Word');
@@ -176,6 +184,37 @@
     show('big', r);
     show('blurb', 'Open it in the app to study the words, see linked verses and the notes.');
     document.title = r + ' · Grounded Word';
+  }
+  function shared(code) {
+    $('open').href = 'intent://groundedword.github.io/v/?n=' + code + '#Intent;scheme=https;package=org.exegesis.app;S.browser_fallback_url=' +
+        encodeURIComponent(location.origin + '/download.html') + ';end';
+    show('label', 'Shared from Grounded Word');
+    show('big', 'A shared note');
+    show('blurb', 'Have Grounded Word? Tap Open in the app to read it there and save it to your Journal or Notes.');
+    var b64 = code.replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    var bin;
+    try { bin = Uint8Array.from(atob(b64), function (ch) { return ch.charCodeAt(0); }); } catch (e) { return; }
+    if (!window.DecompressionStream) return;
+    new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('deflate'))).text().then(function (txt) {
+      var o = JSON.parse(txt);
+      if (!o || !o.gw || typeof o.b !== 'string') return;
+      var kinds = { journal: 'A journal entry', devotion: 'A devotion', word: 'A note on a word', verse: 'A note on a verse', chapter: 'A chapter note' };
+      var BOOKS = ['Genesis','Exodus','Leviticus','Numbers','Deuteronomy','Joshua','Judges','Ruth','1 Samuel','2 Samuel','1 Kings','2 Kings','1 Chronicles','2 Chronicles','Ezra','Nehemiah','Esther','Job','Psalms','Proverbs','Ecclesiastes','Song of Solomon','Isaiah','Jeremiah','Lamentations','Ezekiel','Daniel','Hosea','Joel','Amos','Obadiah','Jonah','Micah','Nahum','Habakkuk','Zephaniah','Haggai','Zechariah','Malachi','Matthew','Mark','Luke','John','Acts','Romans','1 Corinthians','2 Corinthians','Galatians','Ephesians','Philippians','Colossians','1 Thessalonians','2 Thessalonians','1 Timothy','2 Timothy','Titus','Philemon','Hebrews','James','1 Peter','2 Peter','1 John','2 John','3 John','Jude','Revelation'];
+      var ref = o.bk >= 1 && o.bk <= 66 && o.c > 0 ? BOOKS[o.bk - 1] + ' ' + o.c + (o.v1 > 0 ? ':' + o.v1 + (o.v2 > o.v1 ? '-' + o.v2 : '') : '') : '';
+      var day = o.d ? new Date(o.d).toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) : '';
+      var title = o.t || (o.k === 'journal' ? day : o.k === 'word' && ref ? ref + ' \u00b7 ' + (o.w || '') : ref) || 'A note';
+      show('label', (kinds[o.k] || 'A note') + ' shared from Grounded Word');
+      show('big', title);
+      $('big').style.fontSize = title.length > 28 ? '30px' : '';
+      if (ref && ref !== title) show('sub', ref);
+      var by = [o.by ? 'Shared by ' + o.by : '', o.k === 'journal' && o.t ? day : ''].filter(Boolean).join(' \u00b7 ');
+      if (by) { show('by', by); $('by').hidden = false; }
+      var note = $('note');
+      o.b.split(/\n+/).forEach(function (p) { if (p.trim()) { var el = document.createElement('p'); el.textContent = p; note.appendChild(el); } });
+      note.hidden = false;
+      document.title = title + ' \u00b7 Grounded Word';
+    }).catch(function () {});
   }
 })();
 </script>
