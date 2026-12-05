@@ -1,7 +1,8 @@
 /* Grounded Word pop-up Bible for the website, like the app's: tap any Scripture reference and the chapter opens over the page
    at that verse (BSB), with the verse marked. References written as plain text in a page are linked automatically. */
 (function () {
-  if (/\/bible\//.test(location.pathname)) return;                     // the Bible page has its own reader
+  // On the online Bible page the pop-up opens only from the lexicon card (GWPop.show), at the top, with the card left open under it, like the app.
+  var onBible = /\/bible\//.test(location.pathname);
   var me = document.currentScript, base = (me && me.getAttribute('data-base')) || '';
   var BOOKS = ['Genesis','Exodus','Leviticus','Numbers','Deuteronomy','Joshua','Judges','Ruth','1 Samuel','2 Samuel','1 Kings','2 Kings','1 Chronicles','2 Chronicles','Ezra','Nehemiah','Esther','Job','Psalms','Proverbs','Ecclesiastes','Song of Solomon','Isaiah','Jeremiah','Lamentations','Ezekiel','Daniel','Hosea','Joel','Amos','Obadiah','Jonah','Micah','Nahum','Habakkuk','Zephaniah','Haggai','Zechariah','Malachi','Matthew','Mark','Luke','John','Acts','Romans','1 Corinthians','2 Corinthians','Galatians','Ephesians','Philippians','Colossians','1 Thessalonians','2 Thessalonians','1 Timothy','2 Timothy','Titus','Philemon','Hebrews','James','1 Peter','2 Peter','1 John','2 John','3 John','Jude','Revelation'];
   var ALIAS = { 'Psalm': 'Psalms', 'Song of Songs': 'Song of Solomon' };
@@ -35,7 +36,7 @@
     '.vp-ttl small{font-weight:500;font-size:13px;color:#A9CCF2;margin-left:6px}' +
     '.vp-b{flex:none;border:0;background:rgba(255,255,255,.14);color:#fff;min-width:34px;height:34px;padding:0 8px;border-radius:17px;font:700 16px Roboto,Arial,sans-serif;cursor:pointer}' +
     '.vp-b:disabled{opacity:.35;cursor:default}' +
-    '.vp.side .vp-dock{display:none}' +
+    '.vp.side .vp-dock,.vp.onbible .vp-dock{display:none}' +
     '.vp-tools{display:none;gap:8px;align-items:center;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--stroke)}' +
     '.vp-tools.on{display:flex}' +
     '.vp-tools button{border:1.5px solid var(--stroke);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;font:700 14px Roboto,Arial,sans-serif;cursor:pointer}' +
@@ -113,8 +114,8 @@
   function wide() { return window.innerWidth >= 900; }
   function look() { var l = pref('gw-theme'); if (l === 'dark') l = 'night'; if (l === 'light') l = 'day'; return LOOKS.indexOf(l) < 0 ? 'day' : l; }
   function size() { return Math.max(15, Math.min(34, +pref('gw-size') || 19)); }
-  function frac() { var f = +pref('gw-pop-h'); return f >= .3 && f <= .95 ? f : .72; }
-  function dockTop() { return pref('gw-pop-dock') === 'top'; }
+  function frac() { var f = +pref('gw-pop-h'); return f >= .3 && f <= .95 ? f : onBible ? .5 : .72; }
+  function dockTop() { return onBible || pref('gw-pop-dock') === 'top'; }
   function sideW() { var w = +pref('gw-pop-w'); return Math.max(320, Math.min(window.innerWidth * .6, w || 440)); }
 
   // place the card: a side panel on a wide screen; on a phone a sheet at the top or bottom, as tall as it was left
@@ -146,6 +147,11 @@
       '<div class="vp-body"></div><div class="vp-foot"><a class="pri vp-open" href="#">Open in the Bible</a>' +
       '<a href="' + base + 'download.html">Get the app</a><span>Berean Standard Bible</span></div>';
     tools = box.querySelector('.vp-tools');
+    if (onBible) box.classList.add('onbible');
+    box.querySelector('.vp-open').addEventListener('click', function (e) {          // on the Bible page: go there in the reader itself
+      if (!onBible || !window.GWPop.onOpen || !cur) return;
+      e.preventDefault(); var go = cur; close(); window.GWPop.onOpen(go.b, go.c, go.v || 1);
+    });
     veil.addEventListener('click', close);
     box.querySelector('.vp-x').addEventListener('click', close);
     box.querySelectorAll('[data-go]').forEach(function (bt) {
@@ -194,7 +200,7 @@
   function show(b, c, v, v2) {
     if (!box) build();
     var body = box.querySelector('.vp-body');
-    cur = { b: b, c: c };
+    cur = { b: b, c: c, v: v };
     box.querySelector('.vp-ttl').innerHTML = esc(BOOKS[b - 1] + ' ' + c) + (v ? '<small>' + esc(BOOKS[b - 1] + ' ' + c + ':' + v + (v2 ? '–' + v2 : '')) + '</small>' : '');
     box.querySelector('.vp-open').href = href(b, c, v || 1);
     body.innerHTML = '<div class="vp-load">Loading…</div>';
@@ -223,6 +229,9 @@
     document.documentElement.style.overflow = ''; document.body.style.marginRight = '';
     setTimeout(function () { if (!box.classList.contains('on')) { veil.style.display = 'none'; box.style.display = 'none'; } }, 230);
   }
+
+  window.GWPop = { show: show, close: close, isOpen: function () { return !!box && box.classList.contains('on'); }, onOpen: null };
+  if (onBible) return;
 
   /* any link into the online Bible at a verse opens the pop-up instead */
   document.addEventListener('click', function (e) {
