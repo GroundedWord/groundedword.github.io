@@ -30,3 +30,11 @@
   panel.querySelector('.drawer-close').addEventListener('click', shut);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
 })();
+
+/* the pop-up Bible: Scripture references open the chapter over the page, like the app */
+(function () {
+  if (/\/bible\//.test(location.pathname)) return;
+  var me = document.querySelector('script[src$="menu.js"]'), base = (me && me.getAttribute('data-base')) || '';
+  var s = document.createElement('script'); s.src = base + 'versepop.js'; s.setAttribute('data-base', base); s.defer = true;
+  document.head.appendChild(s);
+})();
