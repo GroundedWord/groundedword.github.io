@@ -7,34 +7,56 @@
   var ALIAS = { 'Psalm': 'Psalms', 'Song of Songs': 'Song of Solomon' };
   function bookNo(name) { name = ALIAS[name] || name; return BOOKS.indexOf(name) + 1; }
 
-  /* ---------- styles ---------- */
+  /* ---------- styles: the app's four looks, a sheet you can size and dock on a phone, a side panel on a wide screen ---------- */
   var css = '' +
-    '.vp-veil{position:fixed;inset:0;background:rgba(2,26,51,.45);z-index:900;opacity:0;transition:opacity .18s}' +
+    '.vp-veil{position:fixed;inset:0;background:rgba(2,26,51,.45);z-index:900;opacity:0;transition:opacity .18s;display:none}' +
     '.vp-veil.on{opacity:1}' +
-    '.vp{position:fixed;z-index:901;left:0;right:0;bottom:0;height:72vh;max-height:72vh;background:#F3F7FC;color:#1B2430;border-radius:18px 18px 0 0;' +
-      'box-shadow:0 -8px 30px rgba(0,0,0,.25);display:flex;flex-direction:column;transform:translateY(100%);transition:transform .22s ease;' +
+    '.vp{--bg:#F3F7FC;--ink:#1B2430;--gold:#A8832F;--hl:#FFF3C4;--stroke:#D3DEEC;--card:#FFFFFF;--barA:#1B4F94;--barB:#123A70;--gray:#5F6B7A;--btn:#12325F;' +
+      'position:fixed;z-index:901;left:0;right:0;bottom:0;height:72vh;background:var(--bg);color:var(--ink);display:none;flex-direction:column;' +
+      'box-shadow:0 -8px 30px rgba(0,0,0,.25);border-radius:18px 18px 0 0;transform:translateY(100%);transition:transform .22s ease;' +
       'font-family:Roboto,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom)}' +
+    '.vp.paper{--bg:#E4D9BF;--ink:#2B2418;--gold:#8A6B1E;--hl:#F2E2A8;--stroke:#C6B994;--card:#F0E8D5;--barA:#6E5D41;--barB:#54452D;--gray:#65583F;--btn:#3A2E1A}' +
+    '.vp.night{--bg:#11151B;--ink:#EEF1F6;--gold:#D9B65C;--hl:#4A3F17;--stroke:#2B3C54;--card:#14202F;--barA:#12305A;--barB:#0B2142;--gray:#9AA3B2;--btn:#EAF1FB}' +
+    '.vp.black{--bg:#000;--ink:#E9EDF3;--gold:#D9B65C;--hl:#3A3214;--stroke:#26282C;--card:#0B0B0C;--barA:#14161A;--barB:#050607;--gray:#8E96A3;--btn:#EAF1FB}' +
     '.vp.on{transform:none}' +
-    '@media (min-width:760px){.vp{left:50%;right:auto;bottom:auto;top:50%;width:600px;height:auto;max-height:78vh;border-radius:16px;transform:translate(-50%,-46%);opacity:0;transition:opacity .18s,transform .18s}' +
-      '.vp.on{transform:translate(-50%,-50%);opacity:1}}' +
-    '.vp-bar{display:flex;align-items:center;gap:6px;padding:10px 10px 10px 16px;background:linear-gradient(180deg,#1B4F94,#123A70);color:#fff;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}' +
-    '.vp-grip{position:absolute;left:50%;top:5px;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:rgba(255,255,255,.45)}' +
-    '@media (min-width:760px){.vp-grip{display:none}}' +
-    '.vp-ttl{flex:1;font:700 18px/1.2 Roboto,Arial,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+    '.vp.top{bottom:auto;top:0;border-radius:0 0 18px 18px;transform:translateY(-100%);box-shadow:0 8px 30px rgba(0,0,0,.25);padding-bottom:0;padding-top:env(safe-area-inset-top)}' +
+    '.vp.top.on{transform:none}' +
+    '.vp.side{left:auto;right:0;top:0;bottom:0;height:auto!important;width:440px;border-radius:0;transform:translateX(100%);box-shadow:-8px 0 30px rgba(0,0,0,.22)}' +
+    '.vp.side.on{transform:none}' +
+    '.vp.drag{transition:none}' +
+    '.vp-bar{position:relative;display:flex;align-items:center;gap:6px;padding:12px 10px 10px 12px;background:linear-gradient(180deg,var(--barA),var(--barB));color:#fff;border-radius:inherit;touch-action:none;cursor:ns-resize}' +
+    '.vp.top .vp-bar{order:0}.vp.top .vp-grip{top:auto;bottom:4px}' +
+    '.vp.side .vp-bar{cursor:default;border-radius:0}' +
+    '.vp-grip{position:absolute;left:50%;top:4px;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:rgba(255,255,255,.5)}' +
+    '.vp.side .vp-grip{display:none}' +
+    '.vp-edge{display:none;position:absolute;left:-6px;top:0;bottom:0;width:12px;cursor:ew-resize;touch-action:none}' +
+    '.vp.side .vp-edge{display:block}' +
+    '.vp-ttl{flex:1;min-width:0;font:700 17px/1.2 Roboto,Arial,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
     '.vp-ttl small{font-weight:500;font-size:13px;color:#A9CCF2;margin-left:6px}' +
-    '.vp-b{border:0;background:rgba(255,255,255,.14);color:#fff;width:36px;height:36px;border-radius:50%;font:700 18px Arial,sans-serif;cursor:pointer}' +
+    '.vp-b{flex:none;border:0;background:rgba(255,255,255,.14);color:#fff;min-width:34px;height:34px;padding:0 8px;border-radius:17px;font:700 16px Roboto,Arial,sans-serif;cursor:pointer}' +
     '.vp-b:disabled{opacity:.35;cursor:default}' +
-    '.vp-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 18px 8px;font:19px/1.6 Georgia,"Times New Roman",serif}' +
+    '.vp.side .vp-dock{display:none}' +
+    '.vp-tools{display:none;gap:8px;align-items:center;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--stroke)}' +
+    '.vp-tools.on{display:flex}' +
+    '.vp-tools button{border:1.5px solid var(--stroke);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;font:700 14px Roboto,Arial,sans-serif;cursor:pointer}' +
+    '.vp-tools span{flex:1;color:var(--gray);font-size:13px;text-align:right}' +
+    '.vp-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 18px 8px;font-family:Georgia,"Times New Roman",serif;font-size:19px;line-height:1.6}' +
+    '.vp.top .vp-body{order:-1}.vp.top .vp-foot{order:-2;border-top:0;border-bottom:1px solid var(--stroke)}.vp.top .vp-tools{order:-3}' +
+    '.vp.top .vp-bar{order:5}' +
     '.vp-v{margin:0 0 6px;padding:3px 6px;border-radius:6px}' +
-    '.vp-v.hit{background:#FFF3C4}' +
-    '.vp-n{color:#A8832F;font:700 13px Roboto,Arial,sans-serif;margin-right:5px;vertical-align:2px}' +
-    '.vp-load{color:#5F6B7A;font:15px Roboto,Arial,sans-serif;padding:20px 0}' +
-    '.vp-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid #D3DEEC;background:#fff}' +
-    '.vp-foot a{font:700 14px Roboto,Arial,sans-serif;text-decoration:none;border-radius:999px;padding:8px 14px;border:1.5px solid #D3DEEC;color:#12325F}' +
+    '.vp-v.hit{background:var(--hl)}' +
+    '.vp-n{color:var(--gold);font:700 .68em Roboto,Arial,sans-serif;margin-right:5px;vertical-align:.15em}' +
+    '.vp-load{color:var(--gray);font:15px Roboto,Arial,sans-serif;padding:20px 0}' +
+    '.vp-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--stroke);background:var(--card)}' +
+    '.vp-foot a{font:700 14px Roboto,Arial,sans-serif;text-decoration:none;border-radius:999px;padding:8px 14px;border:1.5px solid var(--stroke);color:var(--btn)}' +
     '.vp-foot a.pri{background:#9DCA59;border-color:#9DCA59;color:#042C53}' +
-    '.vp-foot span{flex:1;min-width:120px;color:#5F6B7A;font:12px Roboto,Arial,sans-serif;text-align:right}' +
+    '.vp-foot span{flex:1;min-width:120px;color:var(--gray);font:12px Roboto,Arial,sans-serif;text-align:right}' +
     'a.vp-ref{color:#185FA5;text-decoration:underline;text-decoration-color:rgba(24,95,165,.35);text-underline-offset:2px}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+
+  /* remembered on this device, shared with the online Bible page (gw-theme, gw-size) */
+  function pref(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; }
+  var LOOKS = ['day', 'paper', 'night', 'black'];
 
   /* ---------- link plain-text references in the page ---------- */
   var names = BOOKS.concat(Object.keys(ALIAS)).sort(function (a, b) { return b.length - a.length; })
@@ -81,33 +103,93 @@
   }
 
   /* ---------- the pop-up ---------- */
-  var cache = {}, veil, box, cur = null;
+  var cache = {}, veil, box, tools, cur = null;
   function load(b) {
     if (cache[b]) return Promise.resolve(cache[b]);
     return fetch(base + 'v/bsb/' + b + '.json').then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (d) { cache[b] = d; return d; });
   }
   function esc(s) { return s.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+  function wide() { return window.innerWidth >= 900; }
+  function look() { var l = pref('gw-theme'); if (l === 'dark') l = 'night'; if (l === 'light') l = 'day'; return LOOKS.indexOf(l) < 0 ? 'day' : l; }
+  function size() { return Math.max(15, Math.min(34, +pref('gw-size') || 19)); }
+  function frac() { var f = +pref('gw-pop-h'); return f >= .3 && f <= .95 ? f : .72; }
+  function dockTop() { return pref('gw-pop-dock') === 'top'; }
+  function sideW() { var w = +pref('gw-pop-w'); return Math.max(320, Math.min(window.innerWidth * .6, w || 440)); }
+
+  // place the card: a side panel on a wide screen; on a phone a sheet at the top or bottom, as tall as it was left
+  function layout() {
+    if (!box) return;
+    var side = wide(), top = !side && dockTop();
+    box.classList.remove('day', 'paper', 'night', 'black'); box.classList.add(look());
+    box.classList.toggle('side', side); box.classList.toggle('top', top);
+    box.style.height = side ? '' : Math.round(window.innerHeight * frac()) + 'px';
+    box.style.width = side ? sideW() + 'px' : '';
+    box.querySelector('.vp-body').style.fontSize = size() + 'px';
+    box.querySelector('.vp-dock').textContent = top ? '⇣' : '⇡';
+    box.querySelector('.vp-dock').setAttribute('aria-label', top ? 'Move to the bottom' : 'Move to the top');
+    var open = box.classList.contains('on');
+    veil.style.display = open && !side ? 'block' : 'none';
+    document.documentElement.style.overflow = open && !side ? 'hidden' : '';
+    document.body.style.marginRight = open && side ? box.offsetWidth + 'px' : '';  // the page moves over so it stays readable beside the panel
+  }
   function build() {
     veil = document.createElement('div'); veil.className = 'vp-veil';
-    box = document.createElement('div'); box.className = 'vp'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
-    box.innerHTML = '<div class="vp-bar"><span class="vp-grip"></span><button class="vp-b" data-go="-1" aria-label="Previous chapter">‹</button>' +
-      '<div class="vp-ttl"></div><button class="vp-b" data-go="1" aria-label="Next chapter">›</button><button class="vp-b vp-x" aria-label="Close">✕</button></div>' +
+    box = document.createElement('div'); box.className = 'vp'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Bible passage');
+    box.innerHTML = '<div class="vp-edge" title="Drag to resize"></div>' +
+      '<div class="vp-bar"><span class="vp-grip"></span><button class="vp-b" data-go="-1" aria-label="Previous chapter">‹</button>' +
+      '<div class="vp-ttl"></div><button class="vp-b" data-go="1" aria-label="Next chapter">›</button>' +
+      '<button class="vp-b vp-aa" aria-label="Text size and look">Aa</button><button class="vp-b vp-dock" aria-label="Move to the top">⇡</button>' +
+      '<button class="vp-b vp-x" aria-label="Close">✕</button></div>' +
+      '<div class="vp-tools"><button class="vp-sm" aria-label="Smaller text">A−</button><button class="vp-lg" aria-label="Larger text">A+</button>' +
+      '<button class="vp-look">Look</button><span class="vp-lk"></span></div>' +
       '<div class="vp-body"></div><div class="vp-foot"><a class="pri vp-open" href="#">Open in the Bible</a>' +
       '<a href="' + base + 'download.html">Get the app</a><span>Berean Standard Bible</span></div>';
+    tools = box.querySelector('.vp-tools');
     veil.addEventListener('click', close);
     box.querySelector('.vp-x').addEventListener('click', close);
     box.querySelectorAll('[data-go]').forEach(function (bt) {
       bt.addEventListener('click', function () { if (cur) show(cur.b, cur.c + (+bt.getAttribute('data-go')), 0, 0); });
     });
+    box.querySelector('.vp-aa').addEventListener('click', function () { tools.classList.toggle('on'); showLook(); });
+    box.querySelector('.vp-sm').addEventListener('click', function () { pref('gw-size', size() - 2); layout(); });
+    box.querySelector('.vp-lg').addEventListener('click', function () { pref('gw-size', size() + 2); layout(); });
+    box.querySelector('.vp-look').addEventListener('click', function () { pref('gw-theme', LOOKS[(LOOKS.indexOf(look()) + 1) % 4]); layout(); showLook(); });
+    box.querySelector('.vp-dock').addEventListener('click', function () { pref('gw-pop-dock', dockTop() ? 'bottom' : 'top'); slide(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('on')) close(); });
-    // drag the sheet down to close it (phone)
-    var y0 = null;
-    box.querySelector('.vp-bar').addEventListener('touchstart', function (e) { y0 = e.touches[0].clientY; }, { passive: true });
-    box.querySelector('.vp-bar').addEventListener('touchend', function (e) {
-      if (y0 != null && e.changedTouches[0].clientY - y0 > 60) close(); y0 = null;
+    window.addEventListener('resize', layout);
+
+    // drag the bar to make the sheet taller or shorter (drag it most of the way off to close); drag the left edge to widen the side panel
+    var bar = box.querySelector('.vp-bar'), drag = null;
+    bar.addEventListener('pointerdown', function (e) {
+      if (wide() || e.target.closest('button')) return;
+      drag = { y: e.clientY, h: box.offsetHeight }; box.classList.add('drag'); bar.setPointerCapture(e.pointerId);
     });
+    bar.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var dy = e.clientY - drag.y, h = dockTop() ? drag.h + dy : drag.h - dy;
+      box.style.height = Math.max(80, Math.min(window.innerHeight * .95, h)) + 'px';
+    });
+    function endDrag() {
+      if (!drag) return;
+      var f = box.offsetHeight / window.innerHeight; drag = null; box.classList.remove('drag');
+      if (f < .25) { close(); return; }
+      pref('gw-pop-h', Math.min(.95, Math.max(.3, f)).toFixed(3)); layout();
+    }
+    bar.addEventListener('pointerup', endDrag); bar.addEventListener('pointercancel', endDrag);
+    var edge = box.querySelector('.vp-edge'), ed = null;
+    edge.addEventListener('pointerdown', function (e) { ed = { x: e.clientX, w: box.offsetWidth }; box.classList.add('drag'); edge.setPointerCapture(e.pointerId); });
+    edge.addEventListener('pointermove', function (e) {
+      if (!ed) return; box.style.width = Math.max(320, Math.min(window.innerWidth * .6, ed.w + ed.x - e.clientX)) + 'px';
+    });
+    function endEdge() { if (!ed) return; ed = null; box.classList.remove('drag'); pref('gw-pop-w', box.offsetWidth); layout(); }
+    edge.addEventListener('pointerup', endEdge); edge.addEventListener('pointercancel', endEdge);
     document.body.appendChild(veil); document.body.appendChild(box);
+  }
+  function showLook() { box.querySelector('.vp-lk').textContent = { day: 'Day', paper: 'Paper', night: 'Night', black: 'Black' }[look()] + ' · ' + size() + ' pt'; }
+  function slide() {  // move between top and bottom with a quick slide
+    box.classList.remove('on');
+    setTimeout(function () { layout(); requestAnimationFrame(function () { box.classList.add('on'); layout(); }); }, 160);
   }
   function show(b, c, v, v2) {
     if (!box) build();
@@ -117,9 +199,8 @@
     box.querySelector('.vp-open').href = href(b, c, v || 1);
     body.innerHTML = '<div class="vp-load">Loading…</div>';
     if (!box.classList.contains('on')) {
-      veil.style.display = 'block'; box.style.display = 'flex';
-      requestAnimationFrame(function () { veil.classList.add('on'); box.classList.add('on'); });
-      document.documentElement.style.overflow = 'hidden';
+      box.style.display = 'flex'; layout();
+      requestAnimationFrame(function () { veil.classList.add('on'); box.classList.add('on'); layout(); });
     }
     load(b).then(function (d) {
       var ch = d[String(c)];
@@ -138,8 +219,8 @@
   }
   function close() {
     if (!box) return;
-    veil.classList.remove('on'); box.classList.remove('on');
-    document.documentElement.style.overflow = '';
+    veil.classList.remove('on'); box.classList.remove('on'); tools.classList.remove('on');
+    document.documentElement.style.overflow = ''; document.body.style.marginRight = '';
     setTimeout(function () { if (!box.classList.contains('on')) { veil.style.display = 'none'; box.style.display = 'none'; } }, 230);
   }
 
