@@ -12,13 +12,13 @@
   var css = '' +
     '.vp-veil{position:fixed;inset:0;background:rgba(2,26,51,.45);z-index:900;opacity:0;transition:opacity .18s;display:none}' +
     '.vp-veil.on{opacity:1}' +
-    '.vp{--bg:#F3F7FC;--ink:#1B2430;--gold:#A8832F;--hl:#FFF3C4;--stroke:#D3DEEC;--card:#FFFFFF;--barA:#1B4F94;--barB:#123A70;--gray:#5F6B7A;--btn:#12325F;' +
-      'position:fixed;z-index:901;left:0;right:0;bottom:0;height:72vh;background:var(--bg);color:var(--ink);display:none;flex-direction:column;' +
+    '.vp:not(.onbible){--bg:#F3F7FC;--ink:#1B2430;--gold:#A8832F;--hl:#FFF3C4;--stroke:#D3DEEC;--card:#FFFFFF;--barA:#1B4F94;--barB:#123A70;--gray:#5F6B7A;--btn:#12325F}' +
+    '.vp{position:fixed;z-index:901;left:0;right:0;bottom:0;height:72vh;background:var(--bg);color:var(--ink);display:none;flex-direction:column;' +
       'box-shadow:0 -8px 30px rgba(0,0,0,.25);border-radius:18px 18px 0 0;transform:translateY(100%);transition:transform .22s ease;' +
       'font-family:Roboto,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom)}' +
-    '.vp.paper{--bg:#E4D9BF;--ink:#2B2418;--gold:#8A6B1E;--hl:#F2E2A8;--stroke:#C6B994;--card:#F0E8D5;--barA:#6E5D41;--barB:#54452D;--gray:#65583F;--btn:#3A2E1A}' +
-    '.vp.night{--bg:#11151B;--ink:#EEF1F6;--gold:#D9B65C;--hl:#4A3F17;--stroke:#2B3C54;--card:#14202F;--barA:#12305A;--barB:#0B2142;--gray:#9AA3B2;--btn:#EAF1FB}' +
-    '.vp.black{--bg:#000;--ink:#E9EDF3;--gold:#D9B65C;--hl:#3A3214;--stroke:#26282C;--card:#0B0B0C;--barA:#14161A;--barB:#050607;--gray:#8E96A3;--btn:#EAF1FB}' +
+    '.vp.paper:not(.onbible){--bg:#E4D9BF;--ink:#2B2418;--gold:#8A6B1E;--hl:#F2E2A8;--stroke:#C6B994;--card:#F0E8D5;--barA:#6E5D41;--barB:#54452D;--gray:#65583F;--btn:#3A2E1A}' +
+    '.vp.night:not(.onbible){--bg:#11151B;--ink:#EEF1F6;--gold:#D9B65C;--hl:#4A3F17;--stroke:#2B3C54;--card:#14202F;--barA:#12305A;--barB:#0B2142;--gray:#9AA3B2;--btn:#EAF1FB}' +
+    '.vp.black:not(.onbible){--bg:#000;--ink:#E9EDF3;--gold:#D9B65C;--hl:#3A3214;--stroke:#26282C;--card:#0B0B0C;--barA:#14161A;--barB:#050607;--gray:#8E96A3;--btn:#EAF1FB}' +
     '.vp.on{transform:none}' +
     '.vp.top{bottom:auto;top:0;border-radius:0 0 18px 18px;transform:translateY(-100%);box-shadow:0 8px 30px rgba(0,0,0,.25);padding-bottom:0;padding-top:env(safe-area-inset-top)}' +
     '.vp.top.on{transform:none}' +
@@ -42,7 +42,7 @@
     '.vp-tools button{border:1.5px solid var(--stroke);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;font:700 14px Roboto,Arial,sans-serif;cursor:pointer}' +
     '.vp-tools span{flex:1;color:var(--gray);font-size:13px;text-align:right}' +
     '.vp-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 18px 8px;font-family:Georgia,"Times New Roman",serif;font-size:19px;line-height:1.6}' +
-    '.vp.top .vp-body{order:-1}.vp.top .vp-foot{order:-2;border-top:0;border-bottom:1px solid var(--stroke)}.vp.top .vp-tools{order:-3}' +
+    '.vp.top .vp-tools{order:-3}.vp.top .vp-body{order:-2}.vp.top .vp-foot{order:-1}' +
     '.vp.top .vp-bar{order:5}' +
     '.vp-v{margin:0 0 6px;padding:3px 6px;border-radius:6px}' +
     '.vp-v.hit{background:var(--hl)}' +
@@ -52,6 +52,21 @@
     '.vp-foot a{font:700 14px Roboto,Arial,sans-serif;text-decoration:none;border-radius:999px;padding:8px 14px;border:1.5px solid var(--stroke);color:var(--btn)}' +
     '.vp-foot a.pri{background:#9DCA59;border-color:#9DCA59;color:#042C53}' +
     '.vp-foot span{flex:1;min-width:120px;color:var(--gray);font:12px Roboto,Arial,sans-serif;text-align:right}' +
+    /* on the online Bible page: the twin of the lexicon card, along the top (same colors, border, corners and width), no veil, no buttons below */
+    '.vp.onbible{top:0;bottom:auto;left:6px;right:6px;background:var(--card);color:var(--ink);border:2px solid var(--barB);border-top:0;' +
+      'border-radius:0 0 18px 18px;box-shadow:0 8px 28px rgba(0,0,0,.3);transform:translateY(-110%);padding:env(safe-area-inset-top) 0 10px}' +
+    '.vp.onbible.on{transform:none}' +
+    '@media (min-width:900px){.vp.onbible{left:50%;right:auto;width:860px;transform:translate(-50%,-110%)}.vp.onbible.on{transform:translate(-50%,0)}}' +
+    '.vp.onbible .vp-bar{background:none;color:var(--ink);border-radius:0;padding:14px 10px 8px 12px;gap:6px}' +
+    '.vp.onbible .vp-grip{background:var(--stroke);top:5px}' +
+    '.vp.onbible .vp-ttl{font:700 26px/1.15 Georgia,"Times New Roman",serif;color:var(--navy)}' +
+    '.vp.onbible .vp-ttl small{font:15px Roboto,Arial,sans-serif;color:var(--gray);margin-left:8px}' +
+    '.vp.onbible .vp-b{background:var(--card);border:1px solid var(--stroke);color:var(--ink);width:40px;height:40px;border-radius:20px;font:500 17px Roboto,Arial,sans-serif;padding:0}' +
+    '.vp.onbible .vp-aa{width:auto;padding:0 12px}' +
+    '.vp.onbible .vp-tools{background:none;border:0;padding:0 12px 8px}' +
+    '.vp.onbible .vp-tools button{background:var(--card);border:1px solid var(--stroke);font-weight:500}' +
+    '.vp.onbible .vp-body{margin:0 10px;padding:8px 12px;border:1px solid var(--stroke);border-radius:12px;background:var(--card);overscroll-behavior:contain}' +
+    '.vp.onbible .vp-foot,.vp.onbible .vp-dock{display:none}' +
     'a.vp-ref{color:#185FA5;text-decoration:underline;text-decoration-color:rgba(24,95,165,.35);text-underline-offset:2px}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -111,17 +126,18 @@
       .then(function (d) { cache[b] = d; return d; });
   }
   function esc(s) { return s.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
-  function wide() { return window.innerWidth >= 900; }
+  function wide() { return !onBible && window.innerWidth >= 900; }
   function look() { var l = pref('gw-theme'); if (l === 'dark') l = 'night'; if (l === 'light') l = 'day'; return LOOKS.indexOf(l) < 0 ? 'day' : l; }
   function size() { return Math.max(15, Math.min(34, +pref('gw-size') || 19)); }
-  function frac() { var f = +pref('gw-pop-h'); return f >= .3 && f <= .95 ? f : onBible ? .5 : .72; }
+  function frac() { var f = +pref(popH); return f >= .3 && f <= .95 ? f : onBible ? .42 : .72; }
   function dockTop() { return onBible || pref('gw-pop-dock') === 'top'; }
+  var popH = onBible ? 'gw-pop-h-bible' : 'gw-pop-h';          // the Bible page keeps its own height, sized to sit above the word card
   function sideW() { var w = +pref('gw-pop-w'); return Math.max(320, Math.min(window.innerWidth * .6, w || 440)); }
 
   // place the card: a side panel on a wide screen; on a phone a sheet at the top or bottom, as tall as it was left
   function layout() {
     if (!box) return;
-    var side = wide(), top = !side && dockTop();
+    var side = wide(), top = !side && dockTop() && !onBible;
     box.classList.remove('day', 'paper', 'night', 'black'); box.classList.add(look());
     box.classList.toggle('side', side); box.classList.toggle('top', top);
     box.style.height = side ? '' : Math.round(window.innerHeight * frac()) + 'px';
@@ -130,8 +146,9 @@
     box.querySelector('.vp-dock').textContent = top ? '⇣' : '⇡';
     box.querySelector('.vp-dock').setAttribute('aria-label', top ? 'Move to the bottom' : 'Move to the top');
     var open = box.classList.contains('on');
-    veil.style.display = open && !side ? 'block' : 'none';
-    document.documentElement.style.overflow = open && !side ? 'hidden' : '';
+    var dim = open && !side && !onBible;          // on the Bible page the word card under it stays in use
+    veil.style.display = dim ? 'block' : 'none';
+    document.documentElement.style.overflow = dim ? 'hidden' : '';
     document.body.style.marginRight = open && side ? box.offsetWidth + 'px' : '';  // the page moves over so it stays readable beside the panel
   }
   function build() {
@@ -180,7 +197,7 @@
       if (!drag) return;
       var f = box.offsetHeight / window.innerHeight; drag = null; box.classList.remove('drag');
       if (f < .25) { close(); return; }
-      pref('gw-pop-h', Math.min(.95, Math.max(.3, f)).toFixed(3)); layout();
+      pref(popH, Math.min(.95, Math.max(.3, f)).toFixed(3)); layout();
     }
     bar.addEventListener('pointerup', endDrag); bar.addEventListener('pointercancel', endDrag);
     var edge = box.querySelector('.vp-edge'), ed = null;
@@ -201,7 +218,7 @@
     if (!box) build();
     var body = box.querySelector('.vp-body');
     cur = { b: b, c: c, v: v };
-    box.querySelector('.vp-ttl').innerHTML = esc(BOOKS[b - 1] + ' ' + c) + (v ? '<small>' + esc(BOOKS[b - 1] + ' ' + c + ':' + v + (v2 ? '–' + v2 : '')) + '</small>' : '');
+    box.querySelector('.vp-ttl').innerHTML = onBible ? esc(BOOKS[b - 1] + ' ' + c + (v ? ':' + v + (v2 ? '–' + v2 : '') : '')) : esc(BOOKS[b - 1] + ' ' + c) + (v ? '<small>' + esc(BOOKS[b - 1] + ' ' + c + ':' + v + (v2 ? '–' + v2 : '')) + '</small>' : '');
     box.querySelector('.vp-open').href = href(b, c, v || 1);
     body.innerHTML = '<div class="vp-load">Loading…</div>';
     if (!box.classList.contains('on')) {
