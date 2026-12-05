@@ -2,14 +2,14 @@
    Online first: every page and data file comes fresh from the site when there is a signal. A saved copy is used only when the
    network fails or is too slow, so the app still opens and shows what was read before on a weak signal.
    Change VERSION whenever bible/index.html or menu.js changes, so installed copies pick up the new page. */
-var VERSION = 'gw-2026-12-04c';
+var VERSION = 'gw-2026-12-04d';
 var SHELL = 'shell-' + VERSION;
 var DATA = 'data-v1';          // Bible books and word files already read (kept between versions, trimmed to the newest)
 var SHELL_FILES = ['/bible/', '/menu.js', '/versepop.js', '/logo.png', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 var DATA_MAX = 160;
 
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(SHELL).then(function (c) { return c.addAll(SHELL_FILES); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(SHELL).then(function (c) { return c.addAll(SHELL_FILES.map(function (u) { return new Request(u, { cache: 'reload' }); })); }).then(function () { return self.skipWaiting(); }));
 });
 
 self.addEventListener('activate', function (e) {
@@ -22,7 +22,8 @@ self.addEventListener('activate', function (e) {
 function fresh(req, cacheName, wait) {
   return caches.open(cacheName).then(function (c) {
     var saved = c.match(req, { ignoreSearch: req.mode === 'navigate' });
-    var net = fetch(req).then(function (r) {
+    // ask the site whether the page changed (not the browser's 10-minute copy), so a new version shows on the next visit
+    var net = fetch(cacheName === SHELL ? new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' }) : req).then(function (r) {
       if (r && r.ok && r.type === 'basic') { c.put(req, r.clone()); if (cacheName === DATA) trim(c); }
       return r;
     });
