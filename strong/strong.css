@@ -13,7 +13,9 @@
 .sg-bars div{display:grid;grid-template-columns:150px 1fr 34px;gap:10px;align-items:center;margin:6px 0;font-size:15px}
 .sg-bars i{display:block;height:11px;border-radius:6px;background:#1B2A5E}.sg-bars s{text-decoration:none;text-align:right;color:var(--soft)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:#fff;border:1px solid var(--line);border-radius:11px;padding:7px 12px;text-decoration:none;color:var(--ink);font-size:14.5px}
-.chip b{font-family:Georgia,serif;font-size:17px;color:var(--navy)}.chip small{color:var(--soft)}.heb{direction:rtl;unicode-bidi:isolate}
+.chip b{font-family:Georgia,serif;font-size:17px;color:var(--navy)}
+h1.heb{display:inline-block}
+h1.heb,.chip b.heb{font-family:'SBL Hebrew','Ezra SIL','Taamey Frank CLM',David,Georgia,serif}.chip small{color:var(--soft)}.heb{direction:rtl;unicode-bidi:isolate}
 .sg-nav{display:flex;justify-content:space-between;gap:10px;margin:30px 0 0;font-size:15px}
 section.sg-sec{padding-top:6px}
 .sg-long{max-height:560px;overflow:hidden;position:relative}.sg-long.all{max-height:none}

@@ -419,6 +419,7 @@
     o.push(['s', 'Strong’s']);
     return o;
   }
+  function bidi(h) { return h.replace(/[\u0590-\u05FF\uFB1D-\uFB4F]+(?:[ \u05BE][\u0590-\u05FF\uFB1D-\uFB4F]+)*/g, '<bdi>$&</bdi>'); }
   function renderLex(box, doc, pk) {
     var t = doc.s, P = doc.p, L = doc.l, mk = (pk && doc.m[pk]) || [], cut = mk.indexOf(-1), reds = [], hots = [];
     for (var i = 0; i < (cut < 0 ? mk.length : cut); i += 2) reds.push([mk[i], mk[i + 1]]);
@@ -433,7 +434,7 @@
       cuts = cuts.filter(function (x, i2, arr) { return arr.indexOf(x) === i2; }).sort(function (x, y) { return x - y; });
       var s = '';
       for (var c = 0; c + 1 < cuts.length; c++) {
-        var a = cuts[c], b = cuts[c + 1], seg = esc(t.slice(a, b)), isLab = false, ref = -1, red = false, hot = false;
+        var a = cuts[c], b = cuts[c + 1], seg = bidi(esc(t.slice(a, b))), isLab = false, ref = -1, red = false, hot = false;
         spans.forEach(function (sp) { if (sp[0] <= a && sp[1] >= b) { if (sp[2] === 'lab') isLab = true; else if (sp[2] === 'ref') ref = sp[3]; else if (sp[2] === 'red') red = true; else hot = true; } });
         if (isLab) { s += '<span class="mk l' + Math.min(4, Math.max(1, lv)) + '">' + seg + '</span>'; continue; }
         if (ref >= 0) seg = '<a class="r' + (hot ? ' here' : '') + '" data-b="' + L[ref + 2] + '" data-c="' + L[ref + 3] + '" data-v="' + L[ref + 4] + '"' + (hot && first ? ' data-hot="1"' : '') + '>' + seg + '</a>';
@@ -477,7 +478,7 @@
       var acts = el('div', 'sl-acts');
       var cb = el('button', 'sl-btn', '⇄ Compare with another word'); cb.onclick = function () { openCompare(code, '', true); }; acts.appendChild(cb);
       var lk = el('button', 'sl-btn', '🔗 Copy link'); lk.onclick = function () { copy(location.origin + location.pathname + '?w=' + code + (ref ? '&r=' + encodeURIComponent(ref.name).replace(/%20/g, '+') : ''), lk, 'Link copied'); }; acts.appendChild(lk);
-      if (!heb) { var sp = el('a', 'sl-btn', 'Page for ' + code); sp.href = '../strong/' + code + '.html'; acts.appendChild(sp); }
+      var sp = el('a', 'sl-btn', 'Page for ' + code); sp.href = '../strong/' + code + '.html'; acts.appendChild(sp);
       hd.appendChild(acts);
       out.appendChild(hd);
       // the lexicons
