@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strong's Concordance Lookup with Thayer's, Abbott-Smith and BDB · Grounded Word</title>
+<meta name="description" content="Free Strong's number lookup. Type a number (G26, H2617), a Greek or Hebrew word, how it sounds, an English word or a verse. See Thayer's, Abbott-Smith, BDB and Strong's, with every verse sorted by meaning.">
+<meta property="og:site_name" content="Grounded Word">
+<meta property="og:title" content="Strong's Concordance Lookup with Thayer's, Abbott-Smith and BDB · Grounded Word">
+<meta property="og:description" content="Type a number, a Greek or Hebrew word, how it sounds, an English word or a verse. Every verse sorted by the lexicon's own meanings.">
+<meta property="og:image" content="https://groundedword.com/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://groundedword.com/strongs/">
+<link rel="icon" href="../logo.png">
+<link rel="stylesheet" href="../site.css">
+<script>try { var t = localStorage.getItem('gw-sl-theme'); if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.className = 'dark'; } catch (e) {}</script>
+<style>
+  :root { --sl-bg:#F3F7FC; --sl-card:#FFFFFF; --sl-ink:#10243A; --sl-soft:#5B7088; --sl-line:#DCE6F0; --sl-head:#042C53; --sl-num:#185FA5; --sl-numH:#4E7D22;
+    --sl-gold:#A8832F; --sl-red:#B3261E; --sl-hl:#FFF1C9; --sl-chip:#FFFFFF; --m1:#1B2A5E; --m2:#1F6B4A; --m3:#5B3F94; --m4:#1F6E6E; --sl-a:#DCEBFA; --sl-p:#E5F2D4; }
+  html.dark { --sl-bg:#0B1726; --sl-card:#13243A; --sl-ink:#DCE7F3; --sl-soft:#8FA6BF; --sl-line:#223955; --sl-head:#EAF1FB; --sl-num:#A9CCF2; --sl-numH:#B5DC80;
+    --sl-gold:#D9B65C; --sl-red:#FF8A80; --sl-hl:#4A3F17; --sl-chip:#13243A; --m1:#4C7BD1; --m2:#3F9B6E; --m3:#8A6FC8; --m4:#4FA8A8; --sl-a:#1D3A5E; --sl-p:#29401C; }
+  html.dark body { background: var(--sl-bg); color: var(--sl-ink); }
+  html.dark footer { background: #06111D; }
+  .sl-hero { background: linear-gradient(160deg, var(--navy2), var(--navy)); color: var(--mist); padding: 34px 0 26px; }
+  html.dark .sl-hero { background: #06111D; }
+  .sl-hero h1 { font-family: var(--serif); color: #fff; font-size: clamp(28px, 4vw, 40px); margin: 0 0 4px; }
+  .sl-hero p { color: var(--sky); margin: 0 0 16px; font-size: 16px; }
+  .sl-wrap { max-width: 860px; margin: 0 auto; padding: 0 18px; }
+  .sl-box { display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 14px; padding: 4px 8px 4px 14px; box-shadow: 0 0 0 3px rgba(157,202,89,.65); }
+  html.dark .sl-box { background: #13243A; }
+  .sl-box input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 19px/1.4 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--sl-ink); padding: 10px 0; }
+  .sl-box input::placeholder { color: #8AA0B8; }
+  .sl-box button { border: 0; background: transparent; color: #8AA0B8; font-size: 20px; cursor: pointer; padding: 4px 8px; }
+  .sl-box kbd { font: 600 11px sans-serif; color: #8AA0B8; border: 1px solid #C9D6E4; border-radius: 5px; padding: 1px 6px; }
+  .sl-chips { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
+  .sl-chips button { font: 500 13px -apple-system, "Segoe UI", Roboto, Arial, sans-serif; border: 1px solid rgba(169,204,242,.45); background: transparent; color: var(--mist); padding: 4px 11px; border-radius: 99px; cursor: pointer; }
+  .sl-chips .lbl { font-size: 12px; color: var(--sky); margin-right: 2px; }
+  .sl-tools { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+  .sl-tools button { font: 600 12.5px -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(169,204,242,.35); border-radius: 99px; padding: 5px 12px; cursor: pointer; }
+  .sl-main { background: var(--sl-bg); padding: 18px 0 40px; min-height: 50vh; }
+  .sl-note { font-size: 13px; color: var(--sl-soft); margin: 6px 2px 0; }
+  .sl-grp { font: 700 12px sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--sl-soft); margin: 16px 2px 8px; }
+  .sl-it { width: 100%; text-align: left; background: var(--sl-card); border: 1px solid var(--sl-line); border-radius: 13px; padding: 10px 12px; margin-bottom: 8px; display: flex; gap: 12px; align-items: center; cursor: pointer; color: var(--sl-ink); font: inherit; }
+  .sl-it:hover { border-color: #9DCA59; }
+  .sl-it.top { border: 2px solid #9DCA59; }
+  .sl-num { font: 700 12.5px sans-serif; color: #fff; background: #185FA5; border-radius: 8px; padding: 4px 7px; min-width: 56px; text-align: center; flex: none; }
+  .sl-num.h { background: #4E7D22; }
+  html.dark .sl-num { background: #A9CCF2; color: #06111D; } html.dark .sl-num.h { background: #B5DC80; color: #06111D; }
+  .sl-w { flex: 1; min-width: 0; }
+  .sl-gk { font: 600 20px/1.2 Georgia, "Times New Roman", serif; color: var(--sl-head); }
+  .sl-heb { font-family: "SBL Hebrew", "Ezra SIL", "Taamey Frank CLM", "David", Georgia, serif; direction: rtl; unicode-bidi: isolate; }
+  .sl-tl { color: var(--sl-soft); font-size: 13.5px; margin-left: 7px; }
+  .sl-gl { font-size: 14px; color: var(--sl-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sl-ct { font-size: 12.5px; color: var(--sl-soft); white-space: nowrap; }
+  .sl-recent button { font: 500 13px -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--sl-chip); border: 1px solid var(--sl-line); color: var(--sl-ink); border-radius: 99px; padding: 5px 12px; margin: 0 6px 6px 0; cursor: pointer; }
+  .sl-card { background: var(--sl-card); border: 1px solid var(--sl-line); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; }
+  .sl-vt { font: 18px/1.6 Georgia, serif; }
+  .sl-vt a { color: inherit; text-decoration: none; border-bottom: 1px dotted #7FA9D6; cursor: pointer; }
+  .sl-vt a:hover, .sl-vt a.on { background: var(--sl-hl); }
+  .sl-wl { width: 100%; border-collapse: collapse; background: var(--sl-card); border: 1px solid var(--sl-line); border-radius: 14px; overflow: hidden; }
+  .sl-wl td { padding: 8px 11px; border-bottom: 1px solid var(--sl-line); font-size: 14px; vertical-align: middle; }
+  .sl-wl tr { cursor: pointer; } .sl-wl tr:hover td { background: var(--sl-hl); }
+  .sl-wl .g { font: 600 18px Georgia, serif; color: var(--sl-head); white-space: nowrap; }
+  .sl-wl .p { color: var(--sl-soft); font-size: 12.5px; }
+  .sl-wl .n { font: 700 12.5px sans-serif; color: var(--sl-num); text-align: right; white-space: nowrap; }
+  .sl-wl .heb .g { font-size: 20px; }
+  /* the word */
+  .sl-tag { font: 700 12.5px sans-serif; color: var(--sl-num); letter-spacing: .04em; }
+  .sl-big { font: 700 40px/1.15 Georgia, serif; color: var(--sl-head); margin: 2px 0; }
+  .sl-big.sl-heb { display: inline-block; }
+  [hidden] { display: none !important; }
+  .sl-pr { font-size: 15px; color: var(--sl-soft); }
+  .sl-def { font-size: 17px; margin: 8px 0 4px; }
+  .sl-meta { font-size: 13.5px; color: var(--sl-soft); }
+  .sl-acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .sl-btn { font: 600 13px -apple-system, "Segoe UI", Roboto, Arial, sans-serif; border: 1px solid var(--sl-line); background: var(--sl-chip); color: var(--sl-num); border-radius: 99px; padding: 6px 13px; cursor: pointer; text-decoration: none; }
+  .sl-btn.pri { background: #9DCA59; color: #042C53; border-color: #9DCA59; }
+  .sl-atv { margin: 12px 0 0; background: #FFF3E0; border: 1px solid #F3C98B; border-radius: 11px; padding: 8px 12px; font-size: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: #10243A; }
+  html.dark .sl-atv { background: #3A2E12; border-color: #6B5420; color: #F3E6C4; }
+  .sl-atv b { color: var(--sl-gold); } .sl-atv button { margin-left: auto; }
+  .sl-h2 { font: 700 19px Georgia, serif; color: var(--sl-head); margin: 22px 0 10px; }
+  .sl-tabs { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 10px; }
+  .sl-tabs button { font: 600 13.5px -apple-system, "Segoe UI", Roboto, Arial, sans-serif; padding: 6px 14px; border-radius: 99px; border: 1px solid var(--sl-line); background: var(--sl-chip); color: var(--sl-soft); cursor: pointer; }
+  .sl-tabs button.on { background: #042C53; color: #fff; border-color: #042C53; }
+  html.dark .sl-tabs button.on { background: #A9CCF2; color: #06111D; border-color: #A9CCF2; }
+  .sl-lex { max-height: 460px; overflow: auto; position: relative; }
+  .sl-lex.all { max-height: none; }
+  .sl-lex p.lp { margin: 0 0 8px; line-height: 1.6; font-size: 15.5px; }
+  .sl-lex .mk { display: inline-block; color: #fff; padding: 0 7px; margin-right: 4px; border-radius: 999px; font-size: .8em; font-weight: 700; }
+  .sl-lex .mk.l1 { background: var(--m1); } .sl-lex .mk.l2 { background: var(--m2); border-radius: 4px; } .sl-lex .mk.l3 { background: var(--m3); } .sl-lex .mk.l4 { background: var(--m4); }
+  .sl-lex a.r { color: var(--sl-gold); font-weight: 600; text-decoration: none; cursor: pointer; }
+  .sl-lex a.r.here { background: var(--sl-hl); border-radius: 4px; padding: 0 2px; }
+  .sl-lex b.cite { color: var(--sl-red); font-weight: 600; }
+  .sl-more { display: block; width: 100%; margin-top: 8px; font: 600 13.5px -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: transparent; border: 1px dashed var(--sl-line); color: var(--sl-num); border-radius: 10px; padding: 8px; cursor: pointer; }
+  .sl-sn { width: 100%; text-align: left; font: inherit; color: var(--sl-ink); background: var(--sl-card); border: 1px solid var(--sl-line); border-radius: 12px; padding: 9px 12px; margin-bottom: 7px; cursor: pointer; display: block; }
+  .sl-sn.hit { border: 2px solid var(--sl-red); }
+  .sl-sn .h { display: flex; gap: 8px; align-items: center; font-size: 14.5px; }
+  .sl-sn .h .c { margin-left: auto; font-weight: 700; }
+  .sl-sn.hit .h .t { color: var(--sl-red); font-weight: 600; }
+  .sl-bd { font: 700 11.5px sans-serif; color: #fff; border-radius: 99px; min-width: 22px; height: 22px; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+  .sl-bar { height: 6px; background: var(--sl-line); border-radius: 3px; margin-top: 7px; } .sl-bar i { display: block; height: 6px; border-radius: 3px; }
+  .sl-vs { margin: 4px 0 10px 14px; border-left: 3px solid var(--sl-line); padding-left: 12px; }
+  .sl-v { font-size: 14.5px; line-height: 1.5; margin: 0 0 7px; cursor: pointer; }
+  .sl-v .r { font: 700 13px sans-serif; color: var(--sl-gold); margin-right: 5px; }
+  .sl-v mark { background: var(--sl-hl); color: inherit; font-weight: 700; border-radius: 3px; padding: 0 1px; }
+  .sl-v.here { background: #FFF3E0; border-radius: 8px; padding: 4px 6px; } html.dark .sl-v.here { background: #3A2E12; }
+  .sl-bars .row { display: grid; grid-template-columns: 150px 1fr 34px; gap: 10px; align-items: center; font-size: 14px; margin-bottom: 7px; cursor: pointer; background: none; border: 0; width: 100%; color: var(--sl-ink); font-family: inherit; text-align: left; padding: 0; }
+  .sl-bars .row i { display: block; height: 11px; border-radius: 6px; background: var(--m1); }
+  .sl-bars .row s { text-decoration: none; text-align: right; color: var(--sl-soft); }
+  .sl-bars .row.on span { font-weight: 700; }
+  .sl-rel { display: flex; gap: 7px; flex-wrap: wrap; }
+  .sl-rel button { font: 13.5px -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--sl-chip); border: 1px solid var(--sl-line); border-radius: 11px; padding: 6px 11px; color: var(--sl-ink); cursor: pointer; text-align: left; }
+  .sl-rel button b { font: 600 16px Georgia, serif; color: var(--sl-head); }
+  .sl-rel button small { color: var(--sl-soft); }
+  .sl-rh { font: 700 12px sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--sl-soft); margin: 12px 0 6px; }
+  .sl-app { margin-top: 22px; background: #042C53; color: #E6F1FB; border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .sl-app p { margin: 0; flex: 1; min-width: 200px; } .sl-app a { background: #9DCA59; color: #042C53; padding: 8px 16px; border-radius: 99px; font-weight: 700; text-decoration: none; }
+  /* compare */
+  .sl-cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .sl-cc .sl-big { font-size: 30px; }
+  .sl-mini .row { grid-template-columns: 112px 1fr 28px; font-size: 12.5px; cursor: default; }
+  .sl-mini.b .row i { background: var(--m2); }
+  .sl-both { font: 15px/1.6 Georgia, serif; margin: 0 0 9px; }
+  .sl-both .r { font: 700 13px sans-serif; color: var(--sl-gold); margin-right: 5px; }
+  .sl-both .a { background: var(--sl-a); border-radius: 4px; padding: 0 3px; } .sl-both .b { background: var(--sl-p); border-radius: 4px; padding: 0 3px; }
+  .sl-key { display: flex; gap: 14px; font-size: 13px; margin: 4px 0 10px; } .sl-key i { display: inline-block; width: 13px; height: 13px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; }
+  .sl-pick { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .sl-pick input { font: 16px -apple-system, "Segoe UI", Roboto, Arial, sans-serif; padding: 8px 11px; border: 1px solid var(--sl-line); border-radius: 10px; background: var(--sl-card); color: var(--sl-ink); width: 150px; }
+  .sl-empty { text-align: center; color: var(--sl-soft); padding: 30px 10px; }
+  .sl-intro .sl-card h3 { margin: 0 0 6px; color: var(--sl-head); font-size: 17px; }
+  .sl-intro .sl-card p { margin: 0; color: var(--sl-soft); font-size: 14.5px; }
+  .sl-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 640px) { .sl-cmp, .sl-intro { grid-template-columns: 1fr; } .sl-bars .row { grid-template-columns: 118px 1fr 30px; } .sl-big { font-size: 34px; } }
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <button class="menu-btn" aria-label="Open the menu"><span></span><span></span><span></span></button><a class="brand" href="../"><img src="../logo.png" alt="Grounded Word logo">Grounded Word</a>
+  <div class="links">
+    <a href="../">Home</a>
+    <a href="../bible/">Bible</a>
+    <a href="./">Strong's lookup</a>
+    <a href="../features.html">Features</a>
+    <a href="../download.html" class="pill">Get the app</a>
+  </div>
+</div></nav>
+
+<header class="sl-hero"><div class="sl-wrap">
+  <h1>Strong's lookup</h1>
+  <p>A number, a Greek or Hebrew word, how it sounds, an English word, or a verse.</p>
+  <div class="sl-box"><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Try love, agape, G26, ἀγάπη or John 3:16" aria-label="Search Strong's"><kbd>/</kbd><button id="clr" aria-label="Clear" hidden>✕</button></div>
+  <div class="sl-chips" id="chips"><span class="lbl">Try:</span></div>
+  <div class="sl-tools"><button id="cmpBtn">⇄ Compare two words</button><button id="theme">☾ Dark</button></div>
+</div></header>
+
+<main class="sl-main"><div class="sl-wrap" id="out"></div></main>
+
+<footer><div class="wrap">
+  <a class="brand" href="../"><img src="../logo.png" alt="Grounded Word logo">Grounded Word</a>
+  <a href="../bible/">Bible</a><a href="./">Strong's lookup</a><a href="../features.html">Features</a><a href="../learn-greek.html">Learn Greek</a><a href="../words.html">Word studies</a><a href="../faq.html">FAQ</a><a href="../download.html">Download</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a>
+  <span class="copy">© 2026 Grounded Word. Strong's, Thayer's, Abbott-Smith and BDB are public domain; Bible text BSB.</span>
+</div></footer>
+
+<script src="../menu.js" data-base="../"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  var BOOKS = ['Genesis','Exodus','Leviticus','Numbers','Deuteronomy','Joshua','Judges','Ruth','1 Samuel','2 Samuel','1 Kings','2 Kings','1 Chronicles','2 Chronicles','Ezra','Nehemiah','Esther','Job','Psalms','Proverbs','Ecclesiastes','Song of Solomon','Isaiah','Jeremiah','Lamentations','Ezekiel','Daniel','Hosea','Joel','Amos','Obadiah','Jonah','Micah','Nahum','Habakkuk','Zephaniah','Haggai','Zechariah','Malachi','Matthew','Mark','Luke','John','Acts','Romans','1 Corinthians','2 Corinthians','Galatians','Ephesians','Philippians','Colossians','1 Thessalonians','2 Thessalonians','1 Timothy','2 Timothy','Titus','Philemon','Hebrews','James','1 Peter','2 Peter','1 John','2 John','3 John','Jude','Revelation'];
+  var CH = [50,40,27,36,34,24,21,4,31,24,22,25,29,36,10,13,10,42,150,31,12,8,66,52,5,48,12,14,3,9,1,4,7,3,3,3,2,14,4,28,16,24,21,28,16,16,13,6,6,4,4,5,3,6,4,3,1,13,5,5,3,5,1,1,1,22];
+  var AB = { gen:1, ge:1, gn:1, ex:2, exo:2, exod:2, lev:3, lv:3, num:4, nu:4, nm:4, deut:5, deu:5, dt:5, josh:6, jos:6, judg:7, jdg:7, jg:7, ru:8, rth:8,
+    '1sam':9, '1sa':9, '1sm':9, '2sam':10, '2sa':10, '2sm':10, '1kgs':11, '1ki':11, '1kg':11, '2kgs':12, '2ki':12, '2kg':12, '1chr':13, '1ch':13, '2chr':14, '2ch':14,
+    ezr:15, neh:16, est:17, esth:17, jb:18, ps:19, psa:19, psalm:19, pss:19, psm:19, prov:20, pr:20, prv:20, eccl:21, ecc:21, ec:21, qoh:21, song:22, sos:22, sng:22, ss:22, songofsongs:22, canticles:22,
+    isa:23, is:23, jer:24, je:24, lam:25, la:25, ezek:26, eze:26, ezk:26, dan:27, dn:27, hos:28, joel:29, jl:29, am:30, obad:31, ob:31, jon:32, jnh:32, mic:33, mi:33,
+    nah:34, na:34, hab:35, zeph:36, zep:36, hag:37, zech:38, zec:38, mal:39, matt:40, mt:40, mat:40, mk:41, mrk:41, mar:41, lk:42, luk:42, jn:43, jhn:43, joh:43,
+    ac:44, rom:45, rm:45, ro:45, '1cor':46, '1co':46, '2cor':47, '2co':47, gal:48, ga:48, eph:49, phil:50, php:50, pp:50, col:51, '1thess':52, '1th':52, '2thess':53, '2th':53,
+    '1tim':54, '1ti':54, '2tim':55, '2ti':55, tit:56, phlm:57, phm:57, heb:58, jas:59, jam:59, jm:59, '1pet':60, '1pe':60, '1pt':60, '2pet':61, '2pe':61, '2pt':61,
+    '1jn':62, '1jo':62, '1jhn':62, '2jn':63, '2jo':63, '3jn':64, '3jo':64, jude:65, jud:65, rev:66, re:66, rv:66, revelations:66 };
+  var SEC = [['Law', 1, 5], ['History', 6, 17], ['Poetry', 18, 22], ['Major Prophets', 23, 27], ['Minor Prophets', 28, 39],
+    ['Gospels and Acts', 40, 44], ['Pauline Epistles', 45, 57], ['General Epistles', 58, 65], ['Revelation', 66, 66]];
+  function secOf(b) { for (var i = 0; i < SEC.length; i++) if (b >= SEC[i][1] && b <= SEC[i][2]) return i; return 0; }
+  function bk(r) { return Math.floor(r / 1000000); } function ch(r) { return Math.floor(r / 1000) % 1000; } function vs(r) { return r % 1000; }
+  function refName(r) { return BOOKS[bk(r) - 1] + ' ' + ch(r) + ':' + vs(r); }
+  function unpack(c) { var out = [], n = 0; c.split('.').forEach(function (x) { n += parseInt(x, 36); out.push(n); }); return out; }
+  function mcol(d) { return 'var(--m' + Math.max(1, Math.min(4, d)) + ')'; }
+
+  // ---------- data ----------
+  var cache = {};
+  function getJSON(u) { if (!cache[u]) cache[u] = fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); return cache[u]; }
+  function chunk(dir, code) { var n = +code.slice(1); return getJSON(dir + code.charAt(0) + Math.floor(n / 100) + '.json').then(function (d) { return d[String(n)]; }); }
+  var word = function (c) { return chunk('../v/w/', c); }, lexDoc = function (c) { return chunk('../v/l/', c).catch(function () { return null; }); };
+  var found = function (c) { return chunk('../v/f/', c).catch(function () { return null; }); }, sinfo = function (c) { return chunk('s/', c).catch(function () { return null; }); };
+  function book(b) { return getJSON('../v/bsb/' + b + '.json'); }
+  var IDX = null, BY = {};
+  function index() {
+    if (IDX) return Promise.resolve(IDX);
+    return Promise.all([getJSON('gi.json'), getJSON('hi.json')]).then(function (a) {
+      IDX = a[0].concat(a[1]);
+      IDX.forEach(function (x) { BY[x[0]] = x; x.k = x[7].map(sound); x.b = bare(x[1]); x.rw = x[6].map(function (r) { return [' ' + r[0] + ' ', r[1]]; }); });
+      return IDX;
+    });
+  }
+  // ---------- forgiving search ----------
+  function bare(s) { return String(s || '').normalize('NFD').replace(/[̀-֑ͯ-ׇ]/g, '').toLowerCase().replace(/ς/g, 'σ'); }
+  function sound(s) {
+    s = String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[ʾʿ'’`\-\s{}]/g, '');
+    s = s.replace(/ph/g, 'f').replace(/th/g, 't').replace(/kh|ch|c|q/g, 'k').replace(/ps/g, 's').replace(/x/g, 'ks').replace(/y/g, 'i').replace(/w/g, 'o')
+      .replace(/ee|ay|ai|ey/g, 'e').replace(/oo|ou/g, 'u').replace(/h/g, '').replace(/(.)\1+/g, '$1');
+    return s;
+  }
+  function stems(w) {
+    var out = [w, w + 's', w + 'es', w + 'd', w + 'ed', w + 'ing', w + 'er', w + 'ers'];
+    if (/e$/.test(w)) out.push(w.slice(0, -1) + 'ing', w.slice(0, -1) + 'ed');
+    if (/y$/.test(w)) out.push(w.slice(0, -1) + 'ies', w.slice(0, -1) + 'ied');
+    return out;
+  }
+  function search(q) {
+    var res = [], qs = q.trim(), lower = qs.toLowerCase();
+    var mNum = qs.match(/^([GgHh])?\s*0*(\d{1,4})$/);
+    if (mNum) {
+      var ps = mNum[1] ? [mNum[1].toUpperCase()] : ['G', 'H'];
+      ps.forEach(function (p) { var x = BY[p + (+mNum[2])]; if (x) res.push([x, 1e9, 'n']); });
+      return res;
+    }
+    if (/[Ͱ-Ͽἀ-῿֐-׿]/.test(qs)) {
+      var bq = bare(qs);
+      IDX.forEach(function (x) { var s = x.b === bq ? 3 : x.b.indexOf(bq) === 0 ? 2 : x.b.indexOf(bq) > 0 ? 1 : 0; if (s) res.push([x, s * 1e6 + x[4], 'l']); });
+    } else {
+      var sq = sound(lower), words = lower.replace(/[^a-z\s]/g, ' ').trim().split(/\s+/).filter(Boolean), phrase = words.join(' ');
+      var forms = words.length === 1 ? stems(words[0]) : [phrase];
+      IDX.forEach(function (x) {
+        var sc = 0, kind = '';
+        if (sq.length >= 2) {
+          for (var i = 0; i < x.k.length; i++) {
+            if (x.k[i] === sq) { sc = Math.max(sc, 5e6 + x[4]); kind = 's'; }
+            else if (sq.length >= 4 && x.k[i].indexOf(sq) === 0) { sc = Math.max(sc, 1e6 + x[4]); kind = kind || 's'; }
+            else if (sq.length >= 5 && x.k[i].slice(0, sq.length - 1) === sq.slice(0, -1)) { sc = Math.max(sc, 5e5 + x[4]); kind = kind || 's'; }
+          }
+        }
+        if (words.length) {
+          var e = 0;
+          x.rw.forEach(function (r) { for (var f = 0; f < forms.length; f++) if (r[0].indexOf(' ' + forms[f] + ' ') >= 0) { e += f === 0 ? r[1] : r[1] / 2; break; } });
+          var gl = ' ' + String(x[3]).toLowerCase().replace(/[^a-z]+/g, ' ') + ' ';
+          for (var f2 = 0; f2 < forms.length; f2++) if (gl.indexOf(' ' + forms[f2] + ' ') >= 0) { e += 3; break; }
+          if (e && e * 1000 > sc) { sc = Math.max(sc, e * 1000); kind = kind === 's' ? 's' : 'e'; }
+        }
+        if (sc) res.push([x, sc, kind]);
+      });
+    }
+    res.sort(function (a, b) { return b[1] - a[1]; });
+    return res;
+  }
+  function findBook(name) {
+    var k = name.toLowerCase().replace(/\./g, '').replace(/\s+/g, '').replace(/^(iii|third|3rd)/, '3').replace(/^(ii|second|2nd)/, '2').replace(/^(i|first|1st)(?=[a-z])/, '1');
+    if (AB[k]) return AB[k];
+    for (var i = 0; i < BOOKS.length; i++) if (BOOKS[i].toLowerCase().replace(/\s/g, '') === k) return i + 1;
+    for (i = 0; i < BOOKS.length; i++) if (k.length >= 3 && BOOKS[i].toLowerCase().replace(/\s/g, '').indexOf(k) === 0) return i + 1;
+    return 0;
+  }
+  function parseRef(t) {
+    var m = String(t).trim().match(/^((?:[1-3]|iii|ii|i|first|second|third|1st|2nd|3rd)?\s*[a-z][a-z.\s]*?)\s*(\d+)\s*[:.]\s*(\d+)\s*$/i)
+      || String(t).trim().match(/^((?:[1-3])?\s*(?:jude|philemon|obadiah|2 john|3 john|phlm|obad|jud))\s+(\d+)$/i);
+    if (!m) return null;
+    var b = findBook(m[1]); if (!b) return null;
+    var c = +m[2], v = +(m[3] || 0);
+    if (!m[3]) { v = c; c = 1; }
+    if (c < 1 || c > CH[b - 1] || v < 1) return null;
+    return { b: b, c: c, v: v, pk: b * 1000000 + c * 1000 + v, name: BOOKS[b - 1] + ' ' + c + ':' + v };
+  }
+  // ---------- parsing codes (BSB interlinear) ----------
+  var TEN = { P: 'present', I: 'imperfect', F: 'future', A: 'aorist', R: 'perfect', L: 'pluperfect' };
+  var MOOD = { I: 'indicative', S: 'subjunctive', O: 'optative', M: 'imperative', N: 'infinitive', P: 'participle' };
+  var VOI = { A: 'active', M: 'middle', P: 'passive', E: 'middle or passive', D: 'middle', O: 'passive', N: 'middle or passive' };
+  var CAS = { N: 'nominative', G: 'genitive', D: 'dative', A: 'accusative', V: 'vocative' }, GEN = { M: 'masc.', F: 'fem.', N: 'neut.' }, NUM = { S: 'sg.', P: 'pl.' };
+  var POS = { N: 'noun', V: 'verb', Adj: 'adjective', Art: 'article', Adv: 'adverb', Conj: 'conjunction', Prep: 'preposition', Prtcl: 'particle', I: 'interjection', Heb: 'Hebrew word', Aram: 'Aramaic word',
+    PPro: 'pronoun', RelPro: 'relative pronoun', DPro: 'demonstrative pronoun', IPro: 'interrogative pronoun', RecPro: 'reciprocal pronoun', RefPro: 'reflexive pronoun', PossPro: 'possessive pronoun', IntPrtcl: 'particle' };
+  function parsing(m) {
+    if (!m) return '';
+    var p = m.split('-'), head = p[0], out = [POS[head] || head];
+    if (head === 'V' && p[1]) {
+      var t = p[1]; out.push([TEN[t[0]], VOI[t[2]], MOOD[t[1]]].filter(Boolean).join(' '));
+      var r = p[2] || '';
+      if (/^[123][SP]$/.test(r)) out.push({ 1: '1st', 2: '2nd', 3: '3rd' }[r[0]] + ' ' + NUM[r[1]]);
+      else if (r.length >= 3) out.push([CAS[r[0]], GEN[r[1]], NUM[r[2]]].filter(Boolean).join(' '));
+    } else if (p[1]) {
+      var c = p[1], s = [CAS[c[0]]];
+      var g = c.match(/[MFN](?=[SP])/), n = c.match(/[SP]$/), per = c.match(/[123]/);
+      if (per) s.push({ 1: '1st', 2: '2nd', 3: '3rd' }[per[0]] + ' person');
+      if (g) s.push(GEN[g[0]]); if (n) s.push(NUM[n[0]]);
+      out.push(s.filter(Boolean).join(' '));
+    }
+    return out.filter(Boolean).join(', ');
+  }
+
+  // ---------- page state ----------
+  var out = $('out'), input = $('q'), timer = null;
+  function setURL(params, push) {
+    var s = Object.keys(params).filter(function (k) { return params[k]; }).map(function (k) { return k + '=' + encodeURIComponent(params[k]).replace(/%20/g, '+').replace(/%2C/g, ','); }).join('&');
+    var u = location.pathname + (s ? '?' + s : '');
+    if (u !== location.pathname + location.search) history[push ? 'pushState' : 'replaceState'](null, '', u);
+  }
+  function getParams() { var p = {}; location.search.replace(/^\?/, '').split('&').forEach(function (kv) { if (!kv) return; var i = kv.indexOf('='); p[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' ')); }); return p; }
+  function recent() { try { return JSON.parse(store('gw-sl-recent') || '[]'); } catch (e) { return []; } }
+  function remember(label, val) { var r = recent().filter(function (x) { return x[1] !== val; }); r.unshift([label, val]); store('gw-sl-recent', JSON.stringify(r.slice(0, 8))); }
+  ['G26', 'ἀγάπη', 'agape', 'love', 'John 3:16', 'H2617'].forEach(function (t) { var b = el('button', '', t); b.onclick = function () { input.value = t; run(t, true); }; $('chips').appendChild(b); });
+
+  function intro() {
+    out.innerHTML = '';
+    var r = recent();
+    if (r.length) {
+      out.appendChild(el('div', 'sl-grp', 'Your recent lookups'));
+      var box = el('div', 'sl-recent'); r.forEach(function (x) { var b = el('button', '', x[0]); b.onclick = function () { input.value = x[1]; run(x[1], true); }; box.appendChild(b); }); out.appendChild(box);
+    }
+    out.appendChild(el('div', 'sl-grp', 'What you can type'));
+    var g = el('div', 'sl-intro');
+    [['A Strong’s number', 'G26 or H2617. A plain number like 26 shows both the Greek and the Hebrew word.'],
+     ['Greek or Hebrew', 'ἀγάπη or αγαπη: accents and breathings don’t matter. Hebrew vowels are optional too.'],
+     ['How it sounds', 'agape, agapē or agapay all find ἀγάπη. No Greek keyboard needed.'],
+     ['An English word', 'love lists every word the Bible translates “love”, the most used first.'],
+     ['A verse', 'John 3:16 shows every word in the verse with its number. Tap one to open it at that verse.'],
+     ['Compare', 'Put two words side by side, such as ἀγαπάω and φιλέω, with the verses where both appear.']].forEach(function (c) {
+      var d = el('div', 'sl-card'); d.appendChild(el('h3', '', c[0])); d.appendChild(el('p', '', c[1])); g.appendChild(d);
+    });
+    out.appendChild(g);
+  }
+  function itemRow(x, top) {
+    var b = el('button', 'sl-it' + (top ? ' top' : ''));
+    var heb = x[0].charAt(0) === 'H';
+    b.innerHTML = '<span class="sl-num' + (heb ? ' h' : '') + '">' + x[0] + '</span><span class="sl-w"><span class="sl-gk' + (heb ? ' sl-heb' : '') + '">' + esc(x[1] || x[2]) + '</span><span class="sl-tl">' + esc(x[2]) + '</span>' +
+      '<div class="sl-gl">' + esc(x[3]) + '</div></span><span class="sl-ct">' + (x[4] ? x[4] + '×' : '') + '</span>';
+    b.onclick = function () { openWord(x[0], null, true); };
+    return b;
+  }
+  function run(q, push) {
+    q = q.trim(); $('clr').hidden = !q;
+    if (!q) { setURL({}, push); intro(); return; }
+    var ref = parseRef(q);
+    if (ref) { setURL({ v: ref.name }, push); showVerse(ref); return; }
+    index().then(function () {
+      var m = q.match(/^([GgHh])\s*0*(\d{1,4})$/);
+      if (m && BY[m[1].toUpperCase() + (+m[2])]) { openWord(m[1].toUpperCase() + (+m[2]), null, push); return; }
+      setURL({ q: q }, push);
+      var res = search(q);
+      out.innerHTML = '';
+      if (!res.length) { out.appendChild(el('p', 'sl-empty', 'Nothing found for “' + q + '”. Try a Strong’s number, a Greek or Hebrew word, how it sounds, an English word, or a verse like John 3:16.')); return; }
+      var greek = res.filter(function (r) { return r[0][0].charAt(0) === 'G'; }), heb = res.filter(function (r) { return r[0][0].charAt(0) === 'H'; });
+      var best = res[0][2] === 's' && res[0][1] >= 5e6 ? res[0][0] : null;
+      if (best) {
+        var d = el('p', 'sl-note'); d.innerHTML = 'Showing <b>' + esc(best[1]) + '</b> and words like it · you typed <i>' + esc(q) + '</i>'; out.appendChild(d);
+      }
+      var eng = res[0][2] === 'e';
+      [['Greek', greek], ['Hebrew', heb]].forEach(function (gp) {
+        if (!gp[1].length) return;
+        out.appendChild(el('div', 'sl-grp', gp[0] + (eng ? ' · words translated “' + q + '”' : '') + ' · ' + gp[1].length + (gp[1].length === 1 ? ' word' : ' words')));
+        gp[1].slice(0, 12).forEach(function (r) { out.appendChild(itemRow(r[0], r[0] === (best || res[0][0]))); });
+        if (gp[1].length > 12) {
+          var mb = el('button', 'sl-more', 'Show ' + (gp[1].length - 12) + ' more'); var holder = el('div');
+          mb.onclick = function () { gp[1].slice(12, 60).forEach(function (r) { holder.appendChild(itemRow(r[0])); }); mb.remove(); };
+          out.appendChild(holder); out.appendChild(mb);
+        }
+      });
+      out.appendChild(el('p', 'sl-note', eng ? 'Ordered by how often the BSB translates each word this way.' : 'Ordered by how close the match is, then by how often the word is used.'));
+    });
+  }
+  input.addEventListener('input', function () { clearTimeout(timer); var v = input.value; timer = setTimeout(function () { run(v, false); }, 140); });
+  input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { clearTimeout(timer); run(input.value, true); var f = out.querySelector('.sl-it.top, .sl-it'); if (f && !parseRef(input.value)) f.focus(); } });
+  $('clr').onclick = function () { input.value = ''; run('', true); input.focus(); };
+  document.addEventListener('keydown', function (e) { if (e.key === '/' && document.activeElement !== input && !/INPUT|TEXTAREA/.test((document.activeElement || {}).tagName)) { e.preventDefault(); input.focus(); input.select(); } });
+  function themeLabel() { $('theme').textContent = document.documentElement.classList.contains('dark') ? '☀ Light' : '☾ Dark'; }
+  $('theme').onclick = function () { var d = document.documentElement.classList.toggle('dark'); store('gw-sl-theme', d ? 'dark' : 'light'); themeLabel(); };
+  themeLabel();
+
+  // ---------- a verse: every word with its number ----------
+  function verseText(raw, mark) {
+    return esc(raw).replace(/([^{}]*?)\{(\d+)\}/g, function (all, ph, n) {
+      if (mark && n !== mark) return ph;
+      var sp = ph.match(/^([\s,.;:!?—–“‘"(\[]*)(.*)$/);
+      return sp[1] + (mark ? '<mark>' + sp[2] + '</mark>' : '<a data-n="' + n + '">' + sp[2] + '</a>');
+    }).replace(/\{[^}]*\}/g, '');
+  }
+  function showVerse(ref) {
+    out.innerHTML = '<p class="sl-note">Loading ' + esc(ref.name) + '…</p>';
+    var nt = ref.b >= 40, P = nt ? 'G' : 'H';
+    Promise.all([book(ref.b), nt ? getJSON('nt/' + ref.b + '.json').catch(function () { return null; }) : null, index()]).then(function (a) {
+      var raw = ((a[0] || {})[ref.c] || {})[ref.v];
+      out.innerHTML = '';
+      if (!raw) { out.appendChild(el('p', 'sl-empty', ref.name + ' is not in the BSB.')); return; }
+      remember(ref.name, ref.name);
+      out.appendChild(el('div', 'sl-grp', ref.name + ' · BSB'));
+      var vt = el('div', 'sl-card sl-vt'); vt.innerHTML = verseText(raw); out.appendChild(vt);
+      vt.addEventListener('click', function (e) { var w = e.target.closest('a[data-n]'); if (w) openWord(P + w.getAttribute('data-n'), ref.name, true); });
+      var acts = el('div', 'sl-acts'); var ob = el('button', 'sl-btn', 'Read the verses around it');
+      ob.onclick = function () { if (window.GWPop) window.GWPop.show(ref.b, ref.c, ref.v, 0); }; acts.appendChild(ob); vt.appendChild(acts);
+      out.appendChild(el('div', 'sl-grp', 'Every word in ' + ref.name + ' · tap one'));
+      var t = el('table', 'sl-wl' + (nt ? '' : ' heb')), rows = [];
+      var words = nt && a[1] && a[1][ref.c] && a[1][ref.c][ref.v];
+      if (words) words.forEach(function (w) { if (w[1]) rows.push([w[0], w[2], parsing(w[3]), 'G' + w[1]]); });
+      else raw.replace(/([^{}]*?)\{(\d+)\}/g, function (all, ph, n) { var x = BY[P + n]; rows.push([x ? x[1] : '', ph.replace(/[\s,.;:!?—–“”‘’"()\[\]]+$/, '').replace(/^[\s,.;:!?—–“”‘’"()\[\]]+/, ''), x ? x[2] : '', P + n]); });
+      rows.forEach(function (r) {
+        var tr = el('tr'); var heb = r[3].charAt(0) === 'H';
+        tr.innerHTML = '<td class="g' + (heb ? ' sl-heb' : '') + '">' + esc(r[0]) + '</td><td>' + esc(r[1]) + (r[2] ? '<div class="p">' + esc(r[2]) + '</div>' : '') + '</td><td class="n">' + r[3] + '</td>';
+        tr.onclick = function () { openWord(r[3], ref.name, true); };
+        t.appendChild(tr);
+      });
+      out.appendChild(t);
+      out.appendChild(el('p', 'sl-note', nt ? 'Greek words and parsing from the Berean interlinear. Tap a word to open its lexicon at ' + ref.name + '.' : 'Hebrew words from the BSB’s Strong’s numbers. Tap a word to open its lexicon at ' + ref.name + '.'));
+    });
+  }
+
+  // ---------- the word ----------
+  var CUR = null;
+  function lexList(code, le) {
+    var o = []; le = le || {};
+    if (code.charAt(0) === 'H') { if (le.t) o.push(['t', 'BDB']); } else { if (le.t) o.push(['t', 'Thayer’s']); if (le.a) o.push(['a', 'Abbott-Smith']); }
+    o.push(['s', 'Strong’s']);
+    return o;
+  }
+  function renderLex(box, doc, pk) {
+    var t = doc.s, P = doc.p, L = doc.l, mk = (pk && doc.m[pk]) || [], cut = mk.indexOf(-1), reds = [], hots = [];
+    for (var i = 0; i < (cut < 0 ? mk.length : cut); i += 2) reds.push([mk[i], mk[i + 1]]);
+    if (cut >= 0) for (i = cut + 1; i < mk.length; i += 2) hots.push([mk[i], mk[i + 1]]);
+    var html = [], first = true;
+    for (var pi = 0; pi < P.length; pi += 5) {
+      var ps = P[pi], pe = P[pi + 1], lv = P[pi + 2], ll = P[pi + 3], line = P[pi + 4], cuts = [ps, pe], spans = [];
+      var add = function (a, b, k, x) { a = Math.max(a, ps); b = Math.min(b, pe); if (b > a) { spans.push([a, b, k, x]); cuts.push(a, b); } };
+      if (lv >= 0 && ll > 0) add(ps, ps + ll, 'lab');
+      for (var j = 0; j < L.length; j += 5) if (L[j + 1] > ps && L[j] < pe) add(L[j], L[j + 1], 'ref', j);
+      reds.forEach(function (r) { add(r[0], r[1], 'red'); }); hots.forEach(function (h) { add(h[0], h[1], 'hot'); });
+      cuts = cuts.filter(function (x, i2, arr) { return arr.indexOf(x) === i2; }).sort(function (x, y) { return x - y; });
+      var s = '';
+      for (var c = 0; c + 1 < cuts.length; c++) {
+        var a = cuts[c], b = cuts[c + 1], seg = esc(t.slice(a, b)), isLab = false, ref = -1, red = false, hot = false;
+        spans.forEach(function (sp) { if (sp[0] <= a && sp[1] >= b) { if (sp[2] === 'lab') isLab = true; else if (sp[2] === 'ref') ref = sp[3]; else if (sp[2] === 'red') red = true; else hot = true; } });
+        if (isLab) { s += '<span class="mk l' + Math.min(4, Math.max(1, lv)) + '">' + seg + '</span>'; continue; }
+        if (ref >= 0) seg = '<a class="r' + (hot ? ' here' : '') + '" data-b="' + L[ref + 2] + '" data-c="' + L[ref + 3] + '" data-v="' + L[ref + 4] + '"' + (hot && first ? ' data-hot="1"' : '') + '>' + seg + '</a>';
+        if (hot && ref >= 0) first = false;
+        if (red || (hot && ref < 0)) seg = '<b class="cite">' + seg + '</b>';
+        s += seg;
+      }
+      var ind = line >= 0 ? Math.max(0, line - doc.n) * 18 : 0;
+      html.push('<p class="lp" style="margin-left:' + ind + 'px">' + s + '</p>');
+    }
+    box.innerHTML = html.join('');
+    return hots.length > 0;
+  }
+  function openWord(code, at, push) {
+    CUR = { code: code, at: at };
+    var me = CUR, heb = code.charAt(0) === 'H';
+    setURL({ w: code, r: at || '' }, push);
+    out.innerHTML = '<p class="sl-note">Loading ' + code + '…</p>';
+    window.scrollTo({ top: document.querySelector('.sl-main').offsetTop - 60, behavior: 'smooth' });
+    Promise.all([index(), word(code).catch(function () { return null; }), lexDoc(code), found(code), sinfo(code)]).then(function (a) {
+      if (CUR !== me) return;
+      var x = BY[code], e = a[1] || {}, le = a[2] || {}, fe = a[3], si = a[4] || {};
+      if (!x) { out.innerHTML = ''; out.appendChild(el('p', 'sl-empty', code + ' is not a Strong’s number with a word.')); return; }
+      document.title = code + ' ' + (x[1] || x[2]) + ' (' + x[2] + ') · Strong’s lookup · Grounded Word';
+      remember(code + ' ' + (x[1] || x[2]), code);
+      var ref = at ? parseRef(at) : null, pk = ref ? ref.pk : 0;
+      out.innerHTML = '';
+      // header
+      var hd = el('div', 'sl-card');
+      hd.innerHTML = '<div class="sl-tag">STRONG’S ' + code + (heb ? ' · HEBREW' : ' · GREEK') + '</div>' +
+        '<div class="sl-big' + (heb ? ' sl-heb' : '') + '">' + esc(x[1] || x[2]) + '</div>' +
+        '<div class="sl-pr">' + esc(x[2]) + (si.p ? ' · ' + esc(si.p) : '') + '</div>' +
+        '<div class="sl-def">' + esc(x[3]) + '</div>' +
+        '<div class="sl-meta">' + (x[4] ? x[4] + (x[4] === 1 ? ' time' : ' times') + ' in ' + x[5] + (x[5] === 1 ? ' verse' : ' verses') + ' (BSB)' : 'Not in the BSB text') +
+        (x[6].length ? ' · translated ' + renders(x).map(function (r) { return '“' + esc(r) + '”'; }).join(', ') : '') + '</div>';
+      if (ref) {
+        var atv = el('div', 'sl-atv'); atv.innerHTML = 'The meaning in <b>' + esc(ref.name) + '</b>';
+        var sh = el('button', 'sl-btn', '🔗 Share this meaning'); sh.onclick = function () { copy(location.origin + location.pathname + '?w=' + code + '&r=' + encodeURIComponent(ref.name).replace(/%20/g, '+'), sh, 'Link copied'); };
+        atv.appendChild(sh); hd.appendChild(atv);
+      }
+      var acts = el('div', 'sl-acts');
+      var cb = el('button', 'sl-btn', '⇄ Compare with another word'); cb.onclick = function () { openCompare(code, '', true); }; acts.appendChild(cb);
+      var lk = el('button', 'sl-btn', '🔗 Copy link'); lk.onclick = function () { copy(location.origin + location.pathname + '?w=' + code + (ref ? '&r=' + encodeURIComponent(ref.name).replace(/%20/g, '+') : ''), lk, 'Link copied'); }; acts.appendChild(lk);
+      if (!heb) { var sp = el('a', 'sl-btn', 'Page for ' + code); sp.href = '../strong/' + code + '.html'; acts.appendChild(sp); }
+      hd.appendChild(acts);
+      out.appendChild(hd);
+      // the lexicons
+      out.appendChild(el('div', 'sl-h2', 'What the lexicons say'));
+      var lists = lexList(code, le), want = store('gw-sl-lex-' + code.charAt(0)), key = lists.some(function (l) { return l[0] === want; }) ? want : lists[0][0];
+      var tabs = el('div', 'sl-tabs'), card = el('div', 'sl-card'), body = el('div', 'sl-lex'), more = el('button', 'sl-more', 'Read the whole entry');
+      card.appendChild(body); card.appendChild(more); out.appendChild(tabs); out.appendChild(card);
+      function draw() {
+        tabs.innerHTML = '';
+        lists.forEach(function (l) { var b = el('button', l[0] === key ? 'on' : '', l[1]); b.onclick = function () { key = l[0]; store('gw-sl-lex-' + code.charAt(0), key); draw(); }; tabs.appendChild(b); });
+        body.classList.remove('all'); more.hidden = false;
+        if (key === 's') {
+          body.innerHTML = '<p class="lp"><b>' + esc(x[2]) + '</b>' + (si.p ? ' {' + esc(si.p) + '}' : '') + '</p><p class="lp">' +
+            esc(si.s || x[3]).replace(/\(?(\d{1,4})\)?/g, function (all, n) { return /\(/.test(all) || heb ? '<a class="r sn" data-n="' + code.charAt(0) + n + '">' + all + '</a>' : all; }) + '</p>';
+          more.hidden = true; return;
+        }
+        var hit = renderLex(body, le[key], pk);
+        if (ref && !hit) body.insertAdjacentHTML('afterbegin', '<p class="lp" style="color:var(--sl-soft)">' + esc(lists.filter(function (l) { return l[0] === key; })[0][1] + ' does not name ' + ref.name + '. Here is the whole entry.') + '</p>');
+        setTimeout(function () {
+          if (body.scrollHeight <= body.clientHeight + 4) more.hidden = true;
+          var h = body.querySelector('[data-hot]'), top = h;
+          if (h) { var cs = body.querySelectorAll('.cite'); for (var i = 0; i < cs.length; i++) { if (cs[i].contains(h)) continue; if (cs[i].compareDocumentPosition(h) & 4) top = cs[i]; } }
+          else if (ref) top = body.querySelector('.cite');
+          if (top) body.scrollTop = Math.max(0, top.getBoundingClientRect().top - body.getBoundingClientRect().top - 8);
+        }, 30);
+      }
+      more.onclick = function () { body.classList.add('all'); more.hidden = true; };
+      body.addEventListener('click', function (ev) {
+        var s = ev.target.closest('a.sn'); if (s) { openWord(s.getAttribute('data-n'), null, true); return; }
+        var r = ev.target.closest('a.r'); if (r && window.GWPop) window.GWPop.show(+r.getAttribute('data-b'), +r.getAttribute('data-c'), +r.getAttribute('data-v'), 0);
+      });
+      draw();
+      // every verse by meaning + where it is used
+      if (fe && fe.c) {
+        var list = unpack(fe.c), grp = heb ? 't' : (fe.t ? 't' : 'a');
+        var who = { t: heb ? 'BDB' : 'Thayer’s', a: 'Abbott-Smith' };
+        var h2 = el('div', 'sl-h2'); out.appendChild(h2);
+        var sw = el('div', 'sl-tabs'); out.appendChild(sw);
+        var sbox = el('div'); out.appendChild(sbox);
+        var drawS = function () {
+          h2.textContent = 'Every verse, by ' + who[grp] + ' meanings';
+          sw.innerHTML = '';
+          ['t', 'a'].forEach(function (k) { if (!fe[k] || (heb && k === 'a')) return; var b = el('button', k === grp ? 'on' : '', who[k]); b.onclick = function () { grp = k; drawS(); }; sw.appendChild(b); });
+          sw.style.display = sw.children.length < 2 ? 'none' : '';
+          senses(sbox, fe[grp], list, code, pk, who[grp]);
+        };
+        if (fe[grp]) drawS(); else { h2.textContent = 'Every verse'; verseList(sbox, list, code, pk); }
+        out.appendChild(el('div', 'sl-h2', 'Where ' + (x[1] || x[2]) + ' is used · ' + list.length + (list.length === 1 ? ' verse' : ' verses')));
+        var cbox = el('div', 'sl-card'); out.appendChild(cbox); usage(cbox, list, code, pk);
+      }
+      // related words
+      var groups = [['Comes from', si.f], ['Words formed from it', si.d], ['Strong’s also points to', si.x], [heb ? 'The Septuagint translates it with' : 'In the Septuagint it translates', si.l]];
+      if (groups.some(function (g) { return g[1] && g[1].length; })) {
+        out.appendChild(el('div', 'sl-h2', 'Related words'));
+        var rc = el('div', 'sl-card');
+        groups.forEach(function (g) {
+          if (!g[1] || !g[1].length) return;
+          rc.appendChild(el('div', 'sl-rh', g[0]));
+          var r = el('div', 'sl-rel');
+          g[1].forEach(function (c) {
+            var y = BY[c]; if (!y) return;
+            var b = el('button'); b.innerHTML = '<b' + (c.charAt(0) === 'H' ? ' class="sl-heb"' : '') + '>' + esc(y[1] || y[2]) + '</b> ' + c + ' <small>' + esc(cutTo(y[3], 34)) + '</small>';
+            b.onclick = function () { openWord(c, null, true); }; r.appendChild(b);
+          });
+          rc.appendChild(r);
+        });
+        out.appendChild(rc);
+      }
+      appCard(x);
+    }).catch(function () { if (CUR === me) out.innerHTML = '<p class="sl-empty">This word could not be loaded. Check your connection and try again.</p>'; });
+  }
+  function renders(x) {          // "love", "beloved" (not "love be", "love is" as well)
+    var o = [];
+    x[6].forEach(function (r) { var w = r[0]; if (o.length < 4 && !o.some(function (p) { return (' ' + w + ' ').indexOf(' ' + p + ' ') >= 0; })) o.push(w); });
+    return o;
+  }
+  function cutTo(s, n) { s = String(s || ''); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : s; }
+  function appCard(x) {
+    var a = el('div', 'sl-app');
+    a.innerHTML = '<p>Study ' + esc(x[1] || x[2]) + ' in your own Bible: tap any word, see the lexicons open at your verse, and keep notes. Free for Android, works offline.</p><a href="../download.html">Get the app</a>';
+    out.appendChild(a);
+  }
+  function tidy(g) { g = (g || '').trim(); if (/^[^(]*\)/.test(g)) g = '(' + g; return /[A-Za-zͰ-Ͽἀ-῿֐-׿]{3}/.test(g) ? g : ''; }
+  // the lexicon's senses, each with its count and verses (the verse being studied first and marked)
+  function senses(box, lexT, list, code, pk, who) {
+    box.innerHTML = '';
+    var M = lexT.m, NC = -9, groups = {};
+    list.forEach(function (r) { var n = M[r]; var k = n == null ? NC : n; (groups[k] = groups[k] || []).push(r); });
+    function total(s) { var n = groups[s.n] ? groups[s.n].length : 0; (s.s || []).forEach(function (u) { n += total(u); }); return n; }
+    function all(s) { var o = (groups[s.n] || []).slice(); (s.s || []).forEach(function (u) { o = o.concat(all(u)); }); return o; }
+    var max = Math.max(1, list.length), hitSense = pk && M[pk];
+    function has(s) { if (s.n === hitSense) return true; return (s.s || []).some(has); }
+    var cited = list.length - (groups[NC] ? groups[NC].length : 0);
+    box.appendChild(el('p', 'sl-note', who + ' cites ' + cited + ' of the ' + list.length + ' verses that use this word. Tap a meaning to see its verses.'));
+    function row(parent, s, depth) {
+      var n = total(s); if (!n) return;
+      var hit = pk && has(s), b = el('button', 'sl-sn' + (hit ? ' hit' : '')), wrap = el('div');
+      if (depth > 1) wrap.style.marginLeft = (16 * (depth - 1)) + 'px';
+      var label = s.n === 0 ? 'Opening text' : (tidy(s.g) || 'Sense ' + s.o);
+      b.innerHTML = '<span class="h">' + (s.n === 0 || !s.o ? '' : '<span class="sl-bd" style="background:' + mcol(depth) + '">' + esc(s.o) + '</span>') + '<span class="t">' + esc(cutTo(label, 90)) + '</span><span class="c">' + n + '</span></span>' +
+        '<div class="sl-bar"><i style="width:' + Math.max(1, 100 * n / max) + '%;background:' + (s.n === 0 ? 'var(--sl-soft)' : mcol(depth)) + '"></i></div>';
+      var inner = el('div'); inner.hidden = !hit;
+      var built = false;
+      function build() {
+        if (built) return; built = true;
+        if (s.s && s.s.length) {
+          var own = groups[s.n] || [];
+          if (own.length) { var o = el('div', 'sl-vs'); verseList(o, own, code, pk, 3); inner.appendChild(o); }
+          s.s.forEach(function (u) { row(inner, u, depth + 1); });
+        } else { var v = el('div', 'sl-vs'); verseList(v, groups[s.n] || [], code, pk, 3); inner.appendChild(v); }
+      }
+      if (hit) build();
+      b.onclick = function () { build(); inner.hidden = !inner.hidden; };
+      wrap.appendChild(b); wrap.appendChild(inner); parent.appendChild(wrap);
+    }
+    lexT.t.forEach(function (s) { row(box, s, s.n === 0 ? 0 : 1); });
+    if (groups[NC]) {
+      row(box, { n: NC, o: '', g: 'Not cited by ' + who }, 0);
+    }
+  }
+  // verse rows: the verse being studied first; a few at a time
+  function verseList(box, list, code, pk, first) {
+    var num = code.slice(1), ordered = list.filter(function (r) { return r === pk; }).concat(list.filter(function (r) { return r !== pk; }));
+    var shown = 0, holder = el('div'), btn = el('button', 'sl-more');
+    box.appendChild(holder); box.appendChild(btn);
+    function more(nn) {
+      var part = ordered.slice(shown, shown + nn); shown += part.length;
+      var need = {}; part.forEach(function (r) { need[bk(r)] = 1; });
+      var rows = part.map(function (r) {
+        var p = el('p', 'sl-v' + (r === pk ? ' here' : '')); p.innerHTML = '<span class="r">' + esc(refName(r)) + '</span><span class="t">…</span>';
+        p.onclick = function () { if (window.GWPop) window.GWPop.show(bk(r), ch(r), vs(r), 0); };
+        holder.appendChild(p); return [r, p.lastChild];
+      });
+      Promise.all(Object.keys(need).map(function (b) { return book(+b); })).then(function (bs) {
+        var by = {}; Object.keys(need).forEach(function (b, i) { by[b] = bs[i]; });
+        rows.forEach(function (x) { var r = x[0], raw = ((by[bk(r)] || {})[ch(r)] || {})[vs(r)] || ''; x[1].innerHTML = verseText(raw, num); });
+      });
+      btn.hidden = shown >= ordered.length; btn.textContent = 'Show more (' + (ordered.length - shown) + ' left)';
+    }
+    btn.onclick = function () { more(25); }; more(first || 25);
+  }
+  // where it is used: sections, then books, then the verses of a book
+  function usage(box, list, code, pk) {
+    var sel = -1, selB = -1;
+    function draw() {
+      box.innerHTML = '';
+      var bars = el('div', 'sl-bars'); box.appendChild(bars);
+      if (sel >= 0) { var back = el('button', 'sl-btn', '← All sections'); back.style.marginBottom = '10px'; back.onclick = function () { sel = -1; selB = -1; draw(); }; bars.appendChild(back); }
+      var sc = SEC.map(function () { return 0; }), bc = {};
+      list.forEach(function (r) { var s = secOf(bk(r)); sc[s]++; if (s === sel) bc[bk(r)] = (bc[bk(r)] || 0) + 1; });
+      function bar(label, n, mx, on, click) {
+        var b = el('button', 'row' + (on ? ' on' : '')); b.innerHTML = '<span>' + esc(label) + '</span><i style="width:' + Math.max(1, 100 * n / Math.max(1, mx)) + '%"></i><s>' + n + '</s>'; b.onclick = click; bars.appendChild(b);
+      }
+      if (sel < 0) {
+        var mx = Math.max.apply(null, sc);
+        sc.forEach(function (n, k) { if (n) bar(SEC[k][0], n, mx, false, function () { sel = k; draw(); }); });
+        var top = {}; list.forEach(function (r) { top[bk(r)] = (top[bk(r)] || 0) + 1; });
+        var best = Object.keys(top).sort(function (a, b) { return top[b] - top[a]; }).slice(0, 3);
+        box.appendChild(el('p', 'sl-note', 'Most of all: ' + best.map(function (b) { return BOOKS[b - 1] + ' ' + top[b]; }).join(' · ') + '. Tap a bar for its books and verses.'));
+        return;
+      }
+      var mb = 0; Object.keys(bc).forEach(function (b) { mb = Math.max(mb, bc[b]); });
+      Object.keys(bc).map(Number).sort(function (a, b) { return a - b; }).forEach(function (b) { bar(BOOKS[b - 1], bc[b], mb, b === selB, function () { selB = selB === b ? -1 : b; draw(); }); });
+      var shown = list.filter(function (r) { return secOf(bk(r)) === sel && (selB < 0 || bk(r) === selB); });
+      var v = el('div'); v.style.marginTop = '12px'; box.appendChild(v); verseList(v, shown, code, pk, 10);
+    }
+    draw();
+  }
+
+  // ---------- compare two words ----------
+  function openCompare(a, b, push) {
+    CUR = { cmp: [a, b] }; var me = CUR;
+    setURL({ c: [a, b].filter(Boolean).join(',') }, push);
+    out.innerHTML = '';
+    index().then(function () {
+      if (CUR !== me) return;
+      out.appendChild(el('div', 'sl-h2', 'Compare two words'));
+      var pick = el('div', 'sl-card sl-pick');
+      var ia = el('input'), ib = el('input'), go = el('button', 'sl-btn pri', 'Compare');
+      ia.value = a ? a + ' ' + (BY[a] ? BY[a][1] : '') : ''; ib.value = b ? b + ' ' + (BY[b] ? BY[b][1] : '') : '';
+      ia.placeholder = 'First word'; ib.placeholder = 'Second word';
+      [ia, ib].forEach(function (i) { i.addEventListener('keydown', function (e) { if (e.key === 'Enter') go.click(); }); });
+      pick.appendChild(ia); pick.appendChild(el('span', '', 'vs')); pick.appendChild(ib); pick.appendChild(go);
+      out.appendChild(pick);
+      var msg = el('p', 'sl-note'); out.appendChild(msg);
+      function resolve(t) { t = t.trim(); var m = t.match(/^([GgHh])\s*0*(\d{1,4})/); if (m && BY[m[1].toUpperCase() + (+m[2])]) return m[1].toUpperCase() + (+m[2]); var r = search(t); return r.length ? r[0][0][0] : null; }
+      go.onclick = function () {
+        var x = resolve(ia.value), y = resolve(ib.value);
+        if (!x || !y) { msg.textContent = 'Type a word, a number or how it sounds in both boxes.'; return; }
+        openCompare(x, y, true);
+      };
+      if (!a || !b) { msg.textContent = 'Type a Strong’s number, a Greek or Hebrew word, or how it sounds, e.g. agapao and phileo.'; (a ? ib : ia).focus(); return; }
+      Promise.all([found(a), found(b), sinfo(a), sinfo(b)]).then(function (d) {
+        if (CUR !== me) return;
+        var la = d[0] && d[0].c ? unpack(d[0].c) : [], lb = d[1] && d[1].c ? unpack(d[1].c) : [];
+        var grid = el('div', 'sl-cmp'); out.appendChild(grid);
+        [[a, la, d[2], ''], [b, lb, d[3], ' b']].forEach(function (s) {
+          var x = BY[s[0]], c = el('div', 'sl-card sl-cc'), heb = s[0].charAt(0) === 'H';
+          c.innerHTML = '<div class="sl-tag">' + s[0] + '</div><div class="sl-big' + (heb ? ' sl-heb' : '') + '">' + esc(x[1] || x[2]) + '</div><div class="sl-pr">' + esc(x[2]) + '</div>' +
+            '<div class="sl-def" style="font-size:15px">' + esc(x[3]) + '</div><div class="sl-meta">' + x[4] + '× in ' + x[5] + ' verses</div>';
+          var bars = el('div', 'sl-bars sl-mini' + s[3]); bars.style.marginTop = '10px';
+          var sc = SEC.map(function () { return 0; }); s[1].forEach(function (r) { sc[secOf(bk(r))]++; });
+          var mx = Math.max(1, Math.max.apply(null, sc));
+          sc.forEach(function (n, k) { if (!n && !(k >= 5 && !heb)) return; var r = el('div', 'row'); r.innerHTML = '<span>' + SEC[k][0] + '</span><i style="width:' + (n ? Math.max(2, 100 * n / mx) : 0) + '%"></i><s>' + n + '</s>'; bars.appendChild(r); });
+          c.appendChild(bars);
+          var open = el('button', 'sl-btn', 'Open ' + s[0]); open.style.marginTop = '10px'; open.onclick = function () { openWord(s[0], null, true); }; c.appendChild(open);
+          grid.appendChild(c);
+        });
+        // what Strong's says about the one in the other's entry
+        var notes = [];
+        [[a, b, d[2]], [b, a, d[3]]].forEach(function (z) {
+          var txt = z[2] && z[2].s; if (!txt) return;
+          var n = z[1].slice(1), re = new RegExp('\\(' + n + '\\)|\\b' + n + '\\b');
+          if (z[1].charAt(0) === z[0].charAt(0) && re.test(txt)) notes.push([z[0], txt]);
+        });
+        if (notes.length) {
+          out.appendChild(el('div', 'sl-h2', 'What Strong’s says about the difference'));
+          notes.forEach(function (nn) { var c = el('div', 'sl-card'); c.style.borderLeft = '4px solid var(--sl-gold)'; c.innerHTML = '<p class="lp" style="margin:0;line-height:1.6">' + esc(nn[1]) + ' <span style="color:var(--sl-soft)">· Strong’s, ' + nn[0] + '</span></p>'; out.appendChild(c); });
+        }
+        var both = la.filter(function (r) { return lb.indexOf(r) >= 0; });
+        out.appendChild(el('div', 'sl-h2', both.length ? 'Where they meet · ' + both.length + (both.length === 1 ? ' verse' : ' verses') : 'They never appear in the same verse'));
+        if (both.length) {
+          var key = el('div', 'sl-key'); key.innerHTML = '<span><i style="background:var(--sl-a)"></i>' + esc(BY[a][1] || a) + '</span><span><i style="background:var(--sl-p)"></i>' + esc(BY[b][1] || b) + '</span>'; out.appendChild(key);
+          var vb = el('div', 'sl-card'); out.appendChild(vb);
+          var need = {}; both.slice(0, 30).forEach(function (r) { need[bk(r)] = 1; });
+          Promise.all(Object.keys(need).map(function (k) { return book(+k); })).then(function (bs) {
+            var by = {}; Object.keys(need).forEach(function (k, i) { by[k] = bs[i]; });
+            both.slice(0, 30).forEach(function (r) {
+              var raw = ((by[bk(r)] || {})[ch(r)] || {})[vs(r)] || '', na = a.slice(1), nb = b.slice(1);
+              var h = esc(raw).replace(/([^{}]*?)\{(\d+)\}/g, function (all, ph, n) {
+                if (n !== na && n !== nb) return ph; var sp = ph.match(/^([\s,.;:!?—–“‘"(\[]*)(.*)$/); return sp[1] + '<span class="' + (n === na ? 'a' : 'b') + '">' + sp[2] + '</span>';
+              }).replace(/\{[^}]*\}/g, '');
+              var p = el('p', 'sl-both'); p.innerHTML = '<span class="r">' + esc(refName(r)) + '</span>' + h; p.style.cursor = 'pointer';
+              p.onclick = function () { if (window.GWPop) window.GWPop.show(bk(r), ch(r), vs(r), 0); };
+              vb.appendChild(p);
+            });
+          });
+        }
+      });
+    });
+  }
+  $('cmpBtn').onclick = function () { openCompare(CUR && CUR.code ? CUR.code : '', '', true); };
+  function copy(t, b, done) {
+    var ok = function () { var o = b.textContent; b.textContent = done; setTimeout(function () { b.textContent = o; }, 1600); };
+    try { navigator.clipboard.writeText(t).then(ok, function () { prompt('Copy this', t); }); } catch (e) { prompt('Copy this', t); }
+  }
+  function route() {
+    var p = getParams();
+    if (p.w && /^[GH]\d+$/.test(p.w)) { input.value = p.w; $('clr').hidden = false; openWord(p.w, p.r || null, false); }
+    else if (p.c) { var c = p.c.split(','); openCompare(c[0] || '', c[1] || '', false); }
+    else if (p.v) { input.value = p.v; run(p.v, false); }
+    else if (p.q) { input.value = p.q; run(p.q, false); }
+    else intro();
+  }
+  window.addEventListener('popstate', route);
+  route();
+})();
+</script>
+</body>
+</html>

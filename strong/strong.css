@@ -1,0 +1,23 @@
+
+.sg-head{background:linear-gradient(var(--navy),var(--navy2));color:var(--mist);padding:30px 0 26px}
+.sg-head .crumb{font-size:13.5px;color:var(--sky);margin-bottom:10px}.sg-head .crumb a{color:var(--sky)}
+.sg-head h1{font-family:var(--serif);color:#fff;font-size:clamp(30px,4.4vw,44px);margin:0}
+.sg-head .tl{color:var(--sky);font-size:17px;margin-top:4px}.sg-head .def{color:#fff;font-size:19px;margin-top:10px}
+.sg-head .meta{color:var(--sky);font-size:14.5px;margin-top:6px}
+.sg-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.sg-cta a{background:#9DCA59;color:#042C53;font-weight:700;border-radius:99px;padding:9px 16px;text-decoration:none}
+.sg-cta a.o{background:transparent;color:#fff;border:1px solid rgba(169,204,242,.5)}
+.sg-body{max-width:820px}.sg-body h2{font-size:24px;margin:34px 0 10px}
+.sg-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.sg-box p{margin:0 0 10px;line-height:1.65;color:#24384F}
+.sg-v{margin:0 0 10px;line-height:1.55}.sg-v b{color:#A8832F;margin-right:6px}.sg-v mark{background:#FFF1C9;font-weight:700;padding:0 2px;border-radius:3px}
+.sg-bars div{display:grid;grid-template-columns:150px 1fr 34px;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.sg-bars i{display:block;height:11px;border-radius:6px;background:#1B2A5E}.sg-bars s{text-decoration:none;text-align:right;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:#fff;border:1px solid var(--line);border-radius:11px;padding:7px 12px;text-decoration:none;color:var(--ink);font-size:14.5px}
+.chip b{font-family:Georgia,serif;font-size:17px;color:var(--navy)}.chip small{color:var(--soft)}.heb{direction:rtl;unicode-bidi:isolate}
+.sg-nav{display:flex;justify-content:space-between;gap:10px;margin:30px 0 0;font-size:15px}
+section.sg-sec{padding-top:6px}
+.sg-long{max-height:560px;overflow:hidden;position:relative}.sg-long.all{max-height:none}
+.sg-long:not(.all)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(rgba(255,255,255,0),#fff)}
+.sg-more{display:block;margin:10px auto 0;font:600 14px -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--blue-dk);background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 16px;cursor:pointer}
+details summary{cursor:pointer;font-weight:600;color:var(--blue-dk)}
+@media(max-width:600px){.sg-bars div{grid-template-columns:132px 1fr 30px}}
