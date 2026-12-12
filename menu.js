@@ -38,3 +38,17 @@
   var s = document.createElement('script'); s.src = base + 'versepop.js'; s.setAttribute('data-base', base); s.defer = true;
   document.head.appendChild(s);
 })();
+
+/* Visit counter: GoatCounter (no cookies, no personal data kept, no tracking across sites; see privacy.html).
+   Counts page views, and taps on any link to the app's APK as the event "download-apk". */
+(function () {
+  var GC = 'groundedword';   // the GoatCounter site code: dashboard at https://groundedword.goatcounter.com
+  if (location.hostname !== 'groundedword.com' || navigator.doNotTrack === '1') return;
+  document.querySelectorAll('a[href$=".apk"]').forEach(function (a) {
+    if (!a.hasAttribute('data-goatcounter-click')) a.setAttribute('data-goatcounter-click', 'download-apk');
+  });
+  var s = document.createElement('script');
+  s.async = true; s.src = 'https://gc.zgo.at/count.js';
+  s.setAttribute('data-goatcounter', 'https://' + GC + '.goatcounter.com/count');
+  document.head.appendChild(s);
+})();

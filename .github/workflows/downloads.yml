@@ -1,0 +1,41 @@
+# Daily download log: records how many times the app (APK) and the library books have been downloaded.
+# Runs on GitHub's servers once a day. The log is kept on the "stats" branch (not part of the website):
+#   github.com/GroundedWord/groundedword.github.io/tree/stats
+# To run it now: Actions › Download log › Run workflow.
+name: Download log
+
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Open the stats branch
+        run: |
+          git config user.name "Grounded Word"
+          git config user.email "actions@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin stats >/dev/null; then
+            git fetch origin stats && git worktree add stats-out origin/stats && (cd stats-out && git checkout -B stats)
+          else
+            git worktree add --detach stats-out && (cd stats-out && git checkout --orphan stats && git rm -rfq .)
+          fi
+
+      - name: Count downloads
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 -I .github/scripts/downloads.py stats-out
+
+      - name: Save the log
+        run: |
+          cd stats-out
+          git add downloads.csv README.md
+          git diff --cached --quiet || git commit -qm "Download counts $(date -u +%F)"
+          git push origin stats
