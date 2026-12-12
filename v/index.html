@@ -97,6 +97,9 @@
   // a journal entry, devotion or note someone shared (#n=…: never sent to the server). Open in the app takes it to their Shared with me.
   var nm = /[#&]n=([A-Za-z0-9_\-]+)/.exec(location.hash);
   if (nm) { shared(nm[1]); return; }
+  // v3.32.121.128: a Study partners invitation (?pair=K7M4QP): the app pairs; without it, get the app and open the link again
+  var pc = (q.get('pair') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (pc.length === 6) { pair(pc); return; }
   if (/^[GH]\d{1,5}$/.test(w)) {
     var greek = w.charAt(0) === 'G', num = parseInt(w.slice(1), 10);
     show('label', 'A word study shared from Grounded Word');
@@ -184,6 +187,17 @@
     show('big', r);
     show('blurb', 'Open it in the app to study the words, see linked verses and the notes.');
     document.title = r + ' · Grounded Word';
+  }
+  function pair(code) {
+    $('open').href = 'intent://groundedword.github.io/v/?pair=' + code + '#Intent;scheme=https;package=org.exegesis.app;S.browser_fallback_url=' +
+        encodeURIComponent(location.origin + '/download.html') + ';end';
+    document.querySelector('.get').href = '/download.html';
+    show('label', 'An invitation from Grounded Word');
+    show('big', 'Be study partners');
+    show('sub', 'Pairing code ' + code.slice(0, 3) + '-' + code.slice(3));
+    show('blurb', 'Someone you study with invited you to be study partners: send each other journal entries, devotions and Bible studies, app to app, free. ' +
+        'Have Grounded Word? Tap Open in the app. New to it? Get the app, then open this link again, or type the code in Study partners › Add a partner. The code works for 24 hours.');
+    document.title = 'Be study partners · Grounded Word';
   }
   function shared(code) {
     $('open').href = 'intent://groundedword.github.io/v/?n=' + code + '#Intent;scheme=https;package=org.exegesis.app;S.browser_fallback_url=' +
