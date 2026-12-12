@@ -1,0 +1,10 @@
+# Grounded Word downloads
+
+Updated every day by GitHub. **App downloads** counts every APK download (new installs, updates and tests).
+**Library setups** counts downloads of the core library: about one per new install, plus re-downloads when the core library is updated.
+
+| Date | App downloads (total) | New that day | Latest version | Its downloads | Library setups (total) | New that day | Other books |
+|---|---|---|---|---|---|---|---|
+| 2026-12-12 | 52 |  | v3.32.121.125 | 4 | 20 |  | 112 |
+
+The last 60 days are shown. Every day is in downloads.csv.
