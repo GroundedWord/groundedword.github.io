@@ -5,6 +5,7 @@ Updated every day by GitHub. **App downloads** counts every APK download (new in
 
 | Date | App downloads (total) | New that day | Latest version | Its downloads | Library setups (total) | New that day | Other books |
 |---|---|---|---|---|---|---|---|
+| 2026-12-17 | 77 | +3 | v3.32.121.139 | 6 | 37 | +8 | 207 |
 | 2026-12-16 | 74 | +4 | v3.32.121.139 | 3 | 29 | +2 | 168 |
 | 2026-12-15 | 70 | +0 | v3.32.121.130 | 9 | 27 | +1 | 154 |
 | 2026-12-14 | 70 | +6 | v3.32.121.130 | 9 | 26 | +1 | 147 |
