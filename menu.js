@@ -3,8 +3,8 @@
   var me = document.currentScript, base = (me && me.getAttribute('data-base')) || '';
   var here = location.pathname.replace(/\/index\.html$/, '/');
   var items = [
-    ['', 'Home'], ['bible/', 'Read the Bible online'], ['strongs/', 'Strong’s lookup'], ['features.html', 'Features'], ['learn-greek.html', 'Learn Greek'], ['words.html', 'Word studies'], ['daily.html', 'Word of the day'], ['lexicon-guide.html', 'How the lexicons work'],
-    ['teachers.html', 'For teachers and churches'], ['faq.html', 'Questions and answers'], ['download.html', 'Download'],
+    ['', 'Home'], ['bible/', 'Read the Bible online'], ['bible/interlinear/', 'Hebrew & Greek interlinear'], ['strongs/', 'Strong’s lookup'], ['features.html', 'Features'], ['learn-greek.html', 'Learn Greek'], ['words.html', 'Word studies'], ['daily.html', 'Word of the day'], ['lexicon-guide.html', 'How the lexicons work'],
+    ['espanol.html', 'Grounded Word en español'], ['teachers.html', 'For teachers and churches'], ['faq.html', 'Questions and answers'], ['download.html', 'Download'],
     ['about.html', 'About'], ['privacy.html', 'Privacy'],
     ['https://github.com/GroundedWord/grounded-word-app/discussions', 'Community ↗']
   ];

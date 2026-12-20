@@ -52,6 +52,46 @@
   .v { margin: 0 0 .75em; border-radius: 6px; }
   .v.on { background: var(--hl); box-shadow: 0 0 0 6px var(--hl); }
   .vn { color: var(--gold); font-weight: 700; font-size: .74em; margin-right: 5px; cursor: pointer; padding: 1px 2px; border-radius: 4px; }
+  /* the BSB's own page (as the app, v3.32.121.152): paragraphs, poetry and list lines, section headings */
+  .hd { font: 700 1em Georgia, "Times New Roman", serif; color: var(--ink); margin: 1.3em 0 .1em; }
+  .hd.s2 { font-style: italic; font-size: .9em; margin-top: .7em; }
+  .hd.ms1 { text-align: center; font-size: 1.05em; }
+  .hd.mr { text-align: center; font: italic .78em Roboto, Arial, sans-serif; color: var(--gray); margin-top: 0; }
+  .hd.qa { color: var(--gold); font-size: .9em; margin-top: 1em; }
+  .hd.r { font: italic .74em Roboto, Arial, sans-serif; color: var(--gray); margin: 0 0 .5em; }
+  .txt.para .pb { margin: 0 0 .9em; }
+  .txt.para .pb.sm { margin-top: -.45em; }
+  .txt.para .v { margin: 0; border-radius: 3px; }
+  .txt.para .v.on { box-shadow: 0 0 0 3px var(--hl); }
+  .ln.q1, .ln.li1 { padding-left: 3em; text-indent: -2em; }
+  .ln.q2, .ln.li2 { padding-left: 3em; text-indent: -1em; }
+  .ln.pmo { padding-left: 1em; }
+  .ln.qr { text-align: right; }
+  .ln.pc { text-align: center; }
+  .ln.d { font-style: italic; }
+  .ln.gp { margin-top: .5em; }
+  /* the interlinear (/bible/interlinear/): one block per word, as the app */
+  .iv { margin: 0 0 1.1em; }
+  .iv .ir { color: var(--gold); font: 700 .7em Roboto, Arial, sans-serif; cursor: pointer; }
+  .iv .ie { font-size: .74em; color: var(--gray); line-height: 1.45; margin: .15em 0 .35em; }
+  .iw { display: flex; flex-wrap: wrap; gap: .5em 1.1em; align-items: flex-start; }
+  .iw.he { direction: rtl; }
+  .w.ib, .w.ib * { text-decoration: none !important; border-bottom: 0 !important; box-shadow: none; }
+  .ib { display: inline-flex; flex-direction: column; align-items: flex-start; max-width: 11em; cursor: pointer; border-radius: 6px; padding: 2px 3px; }
+  .iw.he .ib { align-items: flex-end; }
+  .ib.sel, .ib:hover { background: var(--sel); }
+  .ib > span { direction: ltr; unicode-bidi: isolate; }
+  .ib .ip { font: 700 .5em Roboto, Arial, sans-serif; color: var(--accent); background: var(--bgA); border-radius: 4px; padding: 1px 5px; margin-bottom: 2px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ib .ig { font-size: .62em; color: var(--gold); line-height: 1.2; }
+  .ib .io { font: 1.3em/1.25 "SBL Greek", "Gentium Plus", Georgia, "Times New Roman", serif; color: var(--ink); }
+  .iw.he .ib .io { font: 1.45em/1.3 "SBL Hebrew", "Ezra SIL", "Noto Serif Hebrew", "Times New Roman", serif; direction: rtl; }
+  .ib .it { font-size: .6em; color: var(--gray); font-style: italic; }
+  .ib .is { font: 600 .55em Roboto, Arial, sans-serif; color: var(--gray); }
+  .ib .il { font: .85em/1.2 "SBL Greek", Georgia, serif; color: var(--ink); opacity: .8; }
+  .iw.he .ib .il { font-family: "SBL Hebrew", "Noto Serif Hebrew", serif; direction: rtl; }
+  .sizer { flex-wrap: wrap; max-width: calc(100vw - 20px); }
+  .sizer .tg { margin-left: 0; }
+  .sizer .tg.on { background: var(--btn); color: #fff; border-color: var(--btn); }
   .w { cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--ink) 70%, transparent); }
   .w.sel { color: var(--red); text-decoration-color: var(--red); }
   .nav { display: flex; justify-content: space-between; margin-top: 26px; }
@@ -197,7 +237,7 @@
 </header>
 <form class="drop" id="find" hidden><input id="q" type="search" placeholder="Go to… like Rom 8:28 or jas 1 2" autocomplete="off" enterkeyhint="go" aria-label="Go to a passage"><button type="button" id="qx">Cancel</button></form>
 <div class="drop" id="findMsgBox" hidden><span class="msg" id="findMsg"></span></div>
-<div class="sizer" id="sizer" hidden>Text size <button class="pill" id="smaller" aria-label="Smaller text">A−</button><button class="pill" id="bigger" aria-label="Bigger text">A+</button></div>
+<div class="sizer" id="sizer" hidden>Text size <button class="pill" id="smaller" aria-label="Smaller text">A−</button><button class="pill" id="bigger" aria-label="Bigger text">A+</button><button class="pill tg" id="paraT" aria-pressed="false" title="The verses run on as in a printed Bible">Paragraphs</button><button class="pill tg" id="headT" aria-pressed="true" title="The BSB’s section headings">Headings</button></div>
 <main>
   <div class="txt" id="txt">Loading…</div>
   <div class="nav"><button class="pill" id="prev">‹ Previous</button><button class="pill" id="next">Next ›</button></div>
@@ -254,6 +294,51 @@
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; }
 
   function getJSON(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  // the BSB's layout (from the public-domain BSB USFM): per verse [[[wordIndex, style, gap], ...], [[tag, text], ...]]
+  var lays = {};
+  function layOf(b) {
+    if (lays[b]) return Promise.resolve(lays[b]);
+    return getJSON('/v/bsb/lay/' + b + '.json').then(function (d) { lays[b] = d; return d; }, function () { return null; });
+  }
+  var paraOn = store('gw-para') !== '0', headOn = store('gw-heads') !== '0';
+  // the interlinear page (/bible/interlinear/) is this same page: the Hebrew (OT) and Greek (NT) word by word under the BSB
+  var INT = /\/interlinear\//.test(location.pathname);
+  var ints = {}, lemG = null, lemH = null, hparse = null;
+  function intOf(b) {
+    if (ints[b]) return Promise.resolve(ints[b]);
+    return getJSON(b >= 40 ? '/strongs/nt/' + b + '.json' : '/v/int/ot/' + b + '.json').then(function (d) { ints[b] = d; return d; });
+  }
+  function intHelp(b) {
+    var p = [];
+    if (b >= 40) { if (!lemG) p.push(getJSON('/v/int/lem-g.json').then(function (d) { lemG = d; })); }
+    else {
+      if (!lemH) p.push(getJSON('/v/int/lem-h.json').then(function (d) { lemH = d; }));
+      if (!hparse) p.push(getJSON('/v/int/hp.json').then(function (d) { hparse = d; }));
+    }
+    return Promise.all(p).catch(function () {});
+  }
+  // the Greek word in English letters (as the app: rough breathing h, η ē, ω ō, υ y, χ ch …)
+  function translit(g) {
+    var t = g.normalize('NFD'), out = '', rough = false, lead = true;
+    var M = { 'α':'a','β':'b','γ':'g','δ':'d','ε':'e','ζ':'z','η':'ē','θ':'th','ι':'i','κ':'k','λ':'l','μ':'m','ν':'n','ξ':'x','ο':'o','π':'p','ρ':'r','σ':'s','ς':'s','τ':'t','υ':'y','φ':'ph','χ':'ch','ψ':'ps','ω':'ō' };
+    var base = '', i;
+    for (i = 0; i < t.length; i++) {
+      var ch = t.charAt(i);
+      if (ch === '\u0314') { rough = true; continue; }
+      if (/[\u0300-\u036f]/.test(ch)) continue;
+      base += ch;
+    }
+    var low = base.toLowerCase();
+    for (i = 0; i < low.length; i++) {
+      var c = low.charAt(i), n = low.charAt(i + 1), m = M[c];
+      if (m === undefined) { out += c; continue; }
+      if (c === 'γ' && /[γκξχ]/.test(n)) m = 'n';
+      if (c === 'υ' && i > 0 && /[αεηο]/.test(low.charAt(i - 1))) m = 'u';
+      out += m;
+    }
+    if (rough && out) out = (/^r/.test(out) ? 'rh' + out.slice(1) : 'h' + out);
+    return base.charAt(0) !== low.charAt(0) && out ? out.charAt(0).toUpperCase() + out.slice(1) : out;
+  }
   function book(b) {
     if (books[b]) return Promise.resolve(books[b]);
     var u = '/v/bsb/' + b + '.json';
@@ -290,7 +375,8 @@
     Array.prototype.forEach.call(document.querySelectorAll('.v.on'), function (x) { x.classList.remove('on'); });
     cur.v = v;
     var e = v && $('v' + v);
-    if (e) { e.classList.add('on'); if (scroll) e.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    if (v) Array.prototype.forEach.call(document.querySelectorAll('.v[data-v="' + v + '"]'), function (x) { x.classList.add('on'); });
+    if (e && scroll) e.scrollIntoView({ block: 'center', behavior: 'smooth' });
     location.replace('#' + place());
   }
 
@@ -298,26 +384,90 @@
     var my = ++ask, want = cur.b;
     setTitle();
     $('txt').textContent = 'Loading ' + BOOKS[cur.b - 1] + '…';
-    book(cur.b).then(function (d) {
+    Promise.all([book(cur.b), layOf(cur.b), INT ? intOf(cur.b) : null, INT ? intHelp(cur.b) : null]).then(function (both) {
+      var d = both[0], lay = both[1], iw = both[2];
       if (my !== ask || want !== cur.b) return;
       if (!d[cur.c]) cur.c = 1;
       if (cur.v && !d[cur.c][cur.v]) cur.v = 0;
       setTitle();
       var name = BOOKS[cur.b - 1];
-      document.title = name + ' ' + cur.c + ' (BSB) · Grounded Word';
+      document.title = name + ' ' + cur.c + (INT ? ' (Interlinear: ' + (cur.b <= 39 ? 'Hebrew' : 'Greek') + ')' : ' (BSB)') + ' · Grounded Word';
       var L = cur.b <= 39 ? 'H' : 'G';
-      var vs = d[cur.c], out = [];
-      Object.keys(vs).map(Number).sort(function (a, b) { return a - b; }).forEach(function (v) {
-        var html = esc(vs[v]).replace(/([^{}]*?)\{(\d+)\}/g, function (all, ph, n) {
+      var vs = d[cur.c], out = [], lc = lay && lay[cur.c] ? lay[cur.c] : {};
+      var words = function (v, t) {
+        return esc(t).replace(/([^{}]*?)\{(\d+)\}/g, function (all, ph, n) {
           var sp = ph.match(/^(\s*)(.*)$/);
           var lead = sp[2].match(/^([“‘"(\[]*)(.*)$/);
           return sp[1] + lead[1] + '<span class="w" data-n="' + L + n + '" data-v="' + v + '">' + lead[2] + '</span>';
+        }).replace(/\{[^}]*\}/g, '');
+      };
+      var heads = function (v) {
+        var h = lc[v] && lc[v][1];
+        if (!h || !headOn) return '';
+        return h.map(function (x) { return '<div class="hd ' + x[0] + '">' + esc(x[1]) + '</div>'; }).join('');
+      };
+      var poetry = function (st) { return /^(q|li|pc)/.test(st || ''); };
+      var order = Object.keys(vs).map(Number).sort(function (a, b) { return a - b; });
+      if (INT) {          // the interlinear: each verse's reference, its BSB line, then its words in blocks
+        var he = cur.b <= 39, ic = (iw && iw[cur.c]) || {};
+        order.forEach(function (v) {
+          var ws = ic[v] || [], blocks = ws.map(function (w) {
+            var o, tr, gl, n, pa, pt = '', lem = null;
+            if (he) { o = w[0]; tr = w[1]; gl = w[2]; n = w[3]; pa = hparse && hparse[w[4]] ? hparse[w[4]][1] : ''; pt = hparse && hparse[w[4]] ? hparse[w[4]][0] : ''; lem = lemH && n ? lemH[n] : null; }
+            else { o = w[0]; n = w[1]; gl = w[2]; pa = w[3]; tr = translit(o); lem = lemG && n ? lemG[n] : null; }
+            var code = (he ? 'H' : 'G') + n;
+            return '<span class="w ib" data-n="' + code + '" data-v="' + v + '" data-o="' + esc(o) + '">' +
+              (pa ? '<span class="ip"' + (pt ? ' title="' + esc(pt) + '"' : '') + '>' + esc(pa) + '</span>' : '') +
+              '<span class="ig">' + esc(gl || '\u00a0') + '</span><span class="io">' + esc(o) + '</span>' +
+              '<span class="it">' + esc(tr || '') + '</span><span class="is">' + (n ? code : '') + '</span>' +
+              (lem ? '<span class="il">' + esc(lem[0]) + '</span>' : '') + '</span>';
+          }).join('');
+          var eng = vs[v].replace(/\{[^}]*\}/g, '');
+          out.push(heads(v) + '<div class="iv v" id="v' + v + '" data-v="' + v + '"><span class="vn ir">' + esc(BOOKS[cur.b - 1] + ' ' + cur.c + ':' + v) + '</span>' +
+            '<div class="ie">' + esc(eng) + '</div><div class="iw' + (he ? ' he' : '') + '">' + (blocks || '<span class="ie">The words of this verse are not here.</span>') + '</div></div>');
         });
-        out.push('<p class="v" id="v' + v + '"><span class="vn">' + v + '</span>' + html + '</p>');
-      });
+      } else if (!paraOn || !lay) {          // verse by verse (the headings still show)
+        order.forEach(function (v) {
+          out.push(heads(v) + '<p class="v" id="v' + v + '" data-v="' + v + '"><span class="vn">' + v + '</span>' + words(v, vs[v]) + '</p>');
+        });
+      } else {          // the BSB's paragraphs and lines: each line is a block; a verse can span lines (its pieces share data-v)
+        var blk = null, line = null, style = 'm';
+        var flushBlock = function () {
+          if (!blk) return;
+          if (line) blk.lines.push(line);
+          out.push('<div class="pb' + (blk.sm ? ' sm' : '') + '">' + blk.lines.map(function (l) {
+            return '<div class="ln ' + l.st + (l.gp ? ' gp' : '') + '">' + l.h.join(' ') + '</div>';
+          }).join('') + '</div>');
+          blk = null; line = null;
+        };
+        order.forEach(function (v) {
+          var hd = heads(v);
+          if (hd) { flushBlock(); out.push(hd); }
+          var e = lc[v], segs = e ? e[0] : [], starts = segs.length > 0 && segs[0][0] === 0;
+          var st0 = starts ? segs[0][1] : style;
+          if (!blk || (starts && (segs[0][2] || poetry(st0) !== poetry(style)))) {
+            var sm = !!blk && poetry(st0) && poetry(style);
+            flushBlock();
+            blk = { lines: [], sm: sm }; line = { st: st0, gp: 0, h: [] };
+          } else if (starts) { blk.lines.push(line); line = { st: st0, gp: 0, h: [] }; }
+          // the verse's words, cut where its lines begin (word 0 is the verse's first word)
+          var tok = vs[v].split(' '), cuts = segs.filter(function (x) { return x[0] > 0 && x[0] < tok.length; });
+          var parts = [], from = 0;
+          cuts.forEach(function (x) { parts.push([from, x[0]]); from = x[0]; });
+          parts.push([from, tok.length]);
+          parts.forEach(function (pr, i) {
+            if (i > 0) { blk.lines.push(line); line = { st: cuts[i - 1][1], gp: cuts[i - 1][2], h: [] }; }
+            var html = words(v, tok.slice(pr[0], pr[1]).join(' '));
+            line.h.push('<span class="v" data-v="' + v + '"' + (i === 0 ? ' id="v' + v + '"' : '') + '>' + (i === 0 ? '<span class="vn">' + v + '</span>' : '') + html + '</span>');
+          });
+          style = line.st;
+        });
+        flushBlock();
+      }
+      $('txt').classList.toggle('para', !INT && paraOn && !!lay);
       $('txt').innerHTML = out.join('');
       location.replace('#' + place());
-      if (cur.v && $('v' + cur.v)) { $('v' + cur.v).classList.add('on'); $('v' + cur.v).scrollIntoView({ block: 'center' }); } else window.scrollTo(0, 0);
+      if (cur.v && $('v' + cur.v)) { markVerse(cur.v, false); $('v' + cur.v).scrollIntoView({ block: 'center' }); } else window.scrollTo(0, 0);
       save(); remember(cur.b, cur.c, cur.v);
       if (cur.b < 66) setTimeout(function () { book(cur.b + 1).catch(function () {}); }, 1500);
     }).catch(function () {
@@ -462,7 +612,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('.w.sel'), function (x) { x.classList.remove('sel'); });
     w.classList.add('sel');
     W = { el: w, code: code, v: v, ref: refText, e: null };
-    $('sOrig').textContent = w.textContent; $('sMeta').textContent = code;
+    $('sOrig').textContent = w.getAttribute('data-o') || w.textContent; $('sMeta').textContent = code;
     $('sBody').textContent = 'Loading…'; $('sLexBtn').hidden = true; $('sFound').hidden = true; $('menu').hidden = true;
     var link = 'https://groundedword.com/v/?w=' + code + '&r=' + encodeURIComponent(refText).replace(/%20/g, '+');
     $('sApp').href = /Android/i.test(navigator.userAgent) ? 'intent://groundedword.github.io/v/?w=' + code + '&r=' + encodeURIComponent(refText).replace(/%20/g, '+') +
@@ -676,7 +826,7 @@
 
   // ================= tapping the text =================
   $('txt').addEventListener('click', function (ev) {
-    var n = ev.target.closest('.vn'); if (n) { verseBar(+n.parentNode.id.slice(1)); return; }
+    var n = ev.target.closest('.vn'); if (n) { verseBar(+n.closest('.v').getAttribute('data-v')); return; }
     var w = ev.target.closest('.w'); if (w) open(w);
   });
   function copy(t, b, done) {
@@ -686,7 +836,8 @@
   function verseBar(v) {
     markVerse(v, false);
     var ref = BOOKS[cur.b - 1] + ' ' + cur.c + ':' + v, link = 'https://groundedword.com/bible/#' + place();
-    var text = ($('v' + v).textContent || '').replace(/^\d+/, '').trim();
+    var text = INT ? (($('v' + v) && $('v' + v).querySelector('.ie')) || { textContent: '' }).textContent.trim()
+      : Array.prototype.map.call(document.querySelectorAll('.v[data-v="' + v + '"]'), function (x) { return x.textContent; }).join(' ').replace(/^\s*\d+/, '').replace(/\s+/g, ' ').trim();
     $('vRef').textContent = ref;
     $('vCopy').onclick = function () { copy(link, this, 'Link copied'); };
     $('vText').onclick = function () { copy('“' + text + '” ' + ref + ' (BSB)\n' + link, this, 'Verse copied'); };
@@ -748,6 +899,14 @@
   $('size').onclick = function (ev) { ev.stopPropagation(); if (!$('find').hidden) closeFind(); $('sizer').hidden = !$('sizer').hidden; };
   $('smaller').onclick = function () { setSize(fs - 2); };
   $('bigger').onclick = function () { setSize(fs + 2); };
+  if (INT) { document.querySelector('.ttl .ver').textContent = 'Interlinear'; $('paraT').hidden = true; }
+  function setToggles() {
+    $('paraT').classList.toggle('on', paraOn); $('paraT').setAttribute('aria-pressed', paraOn);
+    $('headT').classList.toggle('on', headOn); $('headT').setAttribute('aria-pressed', headOn);
+  }
+  setToggles();
+  $('paraT').onclick = function () { paraOn = !paraOn; store('gw-para', paraOn ? '1' : '0'); setToggles(); show(); };
+  $('headT').onclick = function () { headOn = !headOn; store('gw-heads', headOn ? '1' : '0'); setToggles(); show(); };
   document.addEventListener('click', function (ev) { if (!$('sizer').hidden && !ev.target.closest('#sizer') && ev.target.id !== 'size') $('sizer').hidden = true; });
   var LOOKS = ['day', 'paper', 'night', 'black'];
   var look = store('gw-theme');

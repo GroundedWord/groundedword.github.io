@@ -2,7 +2,7 @@
    Online first: every page and data file comes fresh from the site when there is a signal. A saved copy is used only when the
    network fails or is too slow, so the app still opens and shows what was read before on a weak signal.
    Change VERSION whenever bible/index.html or menu.js changes, so installed copies pick up the new page. */
-var VERSION = 'gw-2026-12-11a';
+var VERSION = 'gw-2026-12-19a';
 var SHELL = 'shell-' + VERSION;
 var DATA = 'data-v1';          // Bible books and word files already read (kept between versions, trimmed to the newest)
 var SHELL_FILES = ['/bible/', '/menu.js', '/versepop.js', '/logo.png', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
@@ -44,6 +44,6 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;          // other sites go straight to the network
   if (req.mode === 'navigate') { e.respondWith(fresh(req, SHELL, 4000)); return; }
-  if (/^\/v\/(bsb|w|f|l)\//.test(url.pathname)) { e.respondWith(fresh(req, DATA, 6000)); return; }
+  if (/^\/(v\/(bsb|w|f|l|int)|strongs\/nt)\//.test(url.pathname)) { e.respondWith(fresh(req, DATA, 6000)); return; }
   if (SHELL_FILES.indexOf(url.pathname) >= 0 || /^\/icons\//.test(url.pathname)) { e.respondWith(fresh(req, SHELL, 4000)); return; }
 });

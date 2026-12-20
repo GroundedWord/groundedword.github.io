@@ -138,7 +138,12 @@
   </url>
   <url>
     <loc>https://groundedword.com/bible/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://groundedword.com/bible/interlinear/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://groundedword.com/bible-app-strongs.html</loc>
@@ -71135,4 +71140,5 @@
     <lastmod>2026-12-08</lastmod>
     <priority>0.4</priority>
   </url>
+  <url><loc>https://groundedword.com/espanol.html</loc><changefreq>monthly</changefreq></url>
 </urlset>
