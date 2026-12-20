@@ -293,3 +293,10 @@ details.faq p { margin: 8px 0 0; }
 .cmpt th, .cmpt td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; vertical-align: top; }
 .cmpt th { color: var(--soft); font-weight: 600; }
 @media (max-width: 560px) { .cmp { grid-template-columns: 1fr; } }
+
+/* side-by-side screenshots (espanol.html preview) */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; max-width: 640px; margin: 26px auto 34px; }
+.pair figure { margin: 0; text-align: center; }
+.pair .phone { position: relative; width: 100%; left: auto; top: auto; transform: none; }
+.pair figcaption { margin-top: 12px; font-weight: 700; color: var(--ink, #1F2A37); }
+@media (max-width: 560px) { .pair { gap: 14px; } .pair .phone { padding: 6px; border-radius: 16px; } }
