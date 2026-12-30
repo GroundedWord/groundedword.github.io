@@ -276,6 +276,7 @@
     <a class="pill" id="sApp" href="#">Open in Grounded Word</a>
     <button class="pill" id="sShare">Copy link</button>
     <a class="pill" id="sPage" href="#" hidden>Full word study</a>
+    <button class="pill" id="sRep">⚑ Report</button>
     <button class="pill" id="sTall" aria-label="Taller or shorter card">⇕</button>
     <p class="note" id="sNote">Android: <a href="/download.html">get the free app</a> for every lexicon, notes and more.</p>
   </div>
@@ -294,10 +295,12 @@
   <button class="pill" id="vCopy">Copy link</button>
   <button class="pill" id="vText">Copy verse</button>
   <button class="pill" id="vShare" hidden>Share…</button>
+  <button class="pill" id="vRep">⚑ Report</button>
   <button class="pill" id="vClose" aria-label="Close">✕</button>
 </div>
 <script src="/menu.js" data-base="/"></script>
 <script src="/versepop.js?v=3" data-base="/" defer></script>
+<script src="/report.js?v=1" defer></script>
 <script>
 (function () {
   var BOOKS = ['Genesis','Exodus','Leviticus','Numbers','Deuteronomy','Joshua','Judges','Ruth','1 Samuel','2 Samuel','1 Kings','2 Kings','1 Chronicles','2 Chronicles','Ezra','Nehemiah','Esther','Job','Psalms','Proverbs','Ecclesiastes','Song of Solomon','Isaiah','Jeremiah','Lamentations','Ezekiel','Daniel','Hosea','Joel','Amos','Obadiah','Jonah','Micah','Nahum','Habakkuk','Zephaniah','Haggai','Zechariah','Malachi','Matthew','Mark','Luke','John','Acts','Romans','1 Corinthians','2 Corinthians','Galatians','Ephesians','Philippians','Colossians','1 Thessalonians','2 Thessalonians','1 Timothy','2 Timothy','Titus','Philemon','Hebrews','James','1 Peter','2 Peter','1 John','2 John','3 John','Jude','Revelation'];
@@ -907,9 +910,16 @@
     $('vText').onclick = function () { copy('“' + text + '” ' + ref + ' (' + vn + ')\n' + link, this, T('Verse copied', 'Versículo copiado')); };
     $('vShare').hidden = !navigator.share;
     $('vShare').onclick = function () { navigator.share({ title: ref + ' (' + vn + ')', text: '“' + text + '” ' + ref + ' (' + vn + ')', url: link }).catch(function () {}); };
+    $('vRep').onclick = function () { if (window.gwReport) gwReport({ ref: ref, ver: INT ? 'Interlinear' : vn, lang: ES() ? 'es' : 'en', page: link, kind: 'translation' }); };
     $('vbar').classList.add('open');
   }
   $('vClose').onclick = function () { $('vbar').classList.remove('open'); };
+  $('sRep').onclick = function () {
+    if (!W || !window.gwReport) return;
+    var lb = lexList(W.code, W.le || {}).filter(function (x) { return x[0] === W.lexKey; })[0];
+    gwReport({ ref: W.ref, ver: INT ? 'Interlinear' : VERS[ver][0], code: W.code, word: $('sOrig').textContent, lex: lb ? lb[1] : '',
+      lang: ES() ? 'es' : 'en', page: 'https://groundedword.com/bible/' + (ES() ? '?t=bgw' : '') + '#' + place() });
+  };
 
   // ================= go to a passage =================
   var AB = { gen:1, ge:1, gn:1, ex:2, exo:2, exod:2, lev:3, lv:3, num:4, nu:4, nm:4, deut:5, deu:5, dt:5, josh:6, jos:6, judg:7, jdg:7, jg:7, ru:8, rth:8,
@@ -983,6 +993,7 @@
     $('headT').title = T('The BSB’s section headings', 'Los títulos de sección de la BGW');
     $('sApp').textContent = T('Open in Grounded Word', 'Abrir en Grounded Word');
     $('sNote').innerHTML = T('Android: <a href="/download.html">get the free app</a> for every lexicon, notes and more.', 'Android: <a href="/download.html">descarga la app gratis</a> para todos los léxicos, notas y más.');
+    $('sRep').textContent = T('⚑ Report', '⚑ Reportar'); $('vRep').textContent = T('⚑ Report', '⚑ Reportar');
     $('vCopy').textContent = T('Copy link', 'Copiar enlace'); $('vText').textContent = T('Copy verse', 'Copiar versículo'); $('vShare').textContent = T('Share…', 'Compartir…');
     $('sTall').setAttribute('aria-label', T('Taller or shorter card', 'Tarjeta más alta o más baja'));
   }

@@ -52,3 +52,30 @@
   s.setAttribute('data-goatcounter', 'https://' + GC + '.goatcounter.com/count');
   document.head.appendChild(s);
 })();
+/* Report a problem on the Strong's pages (report.js holds the form) */
+(function () {
+  var me = document.querySelector('script[src*="menu.js"]'), base = (me && me.getAttribute('data-base')) || '';
+  var p = location.pathname, onWord = /\/strong\/[GH]\d+\.html$/.test(p), onLookup = /\/strongs\/(index\.html)?$/.test(p);
+  if (!onWord && !onLookup) return;
+  function go() {
+    var code = onWord ? (p.match(/([GH]\d+)\.html$/) || [])[1] : ((location.search + ' ' + document.title).match(/\b([GH]\d{1,4})\b/i) || [])[1];
+    var h = document.querySelector('h1');
+    var lang = /^es/i.test(document.documentElement.lang) ? 'es' : 'en';
+    var open = function () {
+      if (!window.gwReport) return;
+      gwReport({ code: code ? code.toUpperCase() : '', word: onWord && h ? h.textContent.trim() : '', ref: onWord ? '' : 'Strong’s lookup', kind: 'strongs', lang: lang, page: location.href });
+    };
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'gw-rep'; b.textContent = lang === 'es' ? '⚑ Reportar un problema' : '⚑ Report a problem';
+    b.style.cssText = 'display:inline-block;margin:10px 0;border:2px solid currentColor;background:none;color:inherit;border-radius:999px;padding:6px 14px;font:600 14px Roboto,Arial,sans-serif;cursor:pointer;opacity:.85';
+    b.onclick = function () {
+      if (window.gwReport) return open();
+      var s = document.createElement('script'); s.src = base + 'report.js?v=1'; s.onload = open; document.head.appendChild(s);
+    };
+    var spot = onWord ? (document.querySelector('.meta') || h) : document.querySelector('main');
+    if (!spot) return;
+    if (onWord) spot.parentNode.insertBefore(b, spot.nextSibling);
+    else { var w = document.createElement('div'); w.style.cssText = 'text-align:center;padding:0 16px 16px'; w.appendChild(b); spot.parentNode.insertBefore(w, spot.nextSibling); }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
