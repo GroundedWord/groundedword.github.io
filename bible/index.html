@@ -159,6 +159,9 @@
   .cbody a.r { color: var(--gold); text-decoration: underline; cursor: pointer; }
   .cbody .cite a.r { color: var(--red); }
   .cbody a.r.here { font-weight: 700; }
+  .cbody .also { margin: 0 0 8px; font: 14px Roboto, Arial, sans-serif; color: var(--gray); white-space: normal; }
+  .cbody .also .pill { padding: 4px 10px; font-size: 13px; margin: 2px 0; }
+  .cbody .also .pill.on { background: var(--navy); color: var(--card); border-color: var(--navy); }
   .cbody .gl { color: var(--gray); font-size: 14px; display: block; margin-bottom: 6px; white-space: normal; }
   .cfoot { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px 10px; align-items: center; }
   .cfoot .pill { font-size: 14px; padding: 7px 12px; font-weight: 700; }
@@ -374,7 +377,16 @@
     return p.then(function (d) { return d[String(n)]; });
   }
   function word(code) { return chunk(lex, 'w', code); }
-  function found(code) { return chunk(fnd, 'f', code); }
+  var fndEs = {};
+  function found(code) {
+    var en = chunk(fnd, 'f', code);
+    if (!ES()) return en;
+    return Promise.all([en.catch(function () { return null; }), chunk(fndEs, 'fes', code).catch(function () { return null; })]).then(function (two) {
+      var e = two[0] || {}, s = two[1];
+      if (!s) return null;
+      return { c: s.c, t: e.t, a: e.a };
+    });
+  }
   var lexd = {};
   function lexDoc(code) { return chunk(lexd, 'l', code); }
   var lexe = {};
@@ -421,10 +433,11 @@
       var L = cur.b <= 39 ? 'H' : 'G';
       var vs = d[cur.c], out = [], lc = lay && lay[cur.c] ? lay[cur.c] : {};
       var words = function (v, t) {
-        return esc(t).replace(/([^{}]*?)\{(\d+)\}/g, function (all, ph, n) {
+        return esc(t).replace(/([^{}]*?)((?:\{\d+\})+)/g, function (all, ph, g) {
+          var ns = g.match(/\d+/g), n = ns[0];
           var sp = ph.match(/^(\s*)(.*)$/);
           var lead = sp[2].match(/^([“‘"(\[]*)(.*)$/);
-          return sp[1] + lead[1] + '<span class="w" data-n="' + L + n + '" data-v="' + v + '">' + lead[2] + '</span>';
+          return sp[1] + lead[1] + '<span class="w" data-n="' + L + n + '"' + (ns.length > 1 ? ' data-ns="' + ns.map(function (x) { return L + x; }).join(' ') + '"' : '') + ' data-v="' + v + '">' + lead[2] + '</span>';
         }).replace(/\{[^}]*\}/g, '');
       };
       var heads = function (v) {
@@ -592,6 +605,13 @@
     }
     return out;
   }
+  // the other numbers on the same word: a row of buttons at the top of the card
+  function alsoBar() {
+    if (!W.also || W.also.length < 2) return '';
+    return '<p class="also">' + esc(T('This word carries: ', 'Esta palabra lleva: ')) + W.also.map(function (c) {
+      return '<button class="pill' + (c === W.code ? ' on' : '') + '" data-also="' + c + '">' + c + '</button>';
+    }).join(' ') + '</p>';
+  }
   function renderEntry() {
     var doc = W.le[W.lexKey], t = doc.s, P = doc.p, L = doc.l, pk = cur.b * 1000000 + cur.c * 1000 + (+W.v);
     var mk = doc.m[pk] || [], cut = mk.indexOf(-1), reds = [], hots = [];
@@ -625,7 +645,7 @@
     var esLex = W.lexKey === 'ts' || W.lexKey === 'as';
     var note = hots.length ? '' : '<p class="gl">' + esc(esLex ? (lbl ? lbl[1] : 'Este léxico') + ' no menciona ' + W.ref + '. Aquí está el artículo completo.'
       : (lbl ? lbl[1] : 'This lexicon') + ' does not name ' + W.ref + '. Here is the whole entry.') + '</p>';
-    $('sBody').innerHTML = note + out.join('');
+    $('sBody').innerHTML = alsoBar() + note + out.join('');
     $('sBody').scrollTop = 0;
     var h = $('hot'), top = h;
     if (h) {          // the red wording that leads to the verse: the closest red run before it (not the sense heading far above)
@@ -638,12 +658,13 @@
     }
     $('sLexBtn').innerHTML = esc(lbl ? lbl[1] : '') + '<span class="arr">▼</span>';
   }
-  function open(w) {
-    var code = w.getAttribute('data-n'), v = w.getAttribute('data-v');
+  function open(w, pick) {
+    var code = pick || w.getAttribute('data-n'), v = w.getAttribute('data-v');
+    var also = (w.getAttribute('data-ns') || '').split(' ').filter(function (x) { return x; });
     var refText = bn(cur.b) + ' ' + cur.c + ':' + v, refEn = BOOKS[cur.b - 1] + ' ' + cur.c + ':' + v;
     Array.prototype.forEach.call(document.querySelectorAll('.w.sel'), function (x) { x.classList.remove('sel'); });
     w.classList.add('sel');
-    W = { el: w, code: code, v: v, ref: refText, e: null };
+    W = { el: w, code: code, v: v, ref: refText, e: null, also: also };
     $('sOrig').textContent = w.getAttribute('data-o') || w.textContent; $('sMeta').textContent = code;
     $('sBody').textContent = T('Loading…', 'Cargando…'); $('sLexBtn').hidden = true; $('sFound').hidden = true; $('menu').hidden = true;
     var link = 'https://groundedword.com/v/?w=' + code + '&r=' + encodeURIComponent(refEn).replace(/%20/g, '+');
@@ -659,12 +680,12 @@
       var e = both[0]; me.le = both[1] || {};
       if (both[2]) { if (both[2].t) me.le.ts = both[2].t; if (both[2].a) me.le.as = both[2].a; }
       if (W !== me) return;
-      if (!e) { $('sBody').textContent = 'This word is not in the lexicons here.'; return; }
+      if (!e) { $('sBody').innerHTML = alsoBar() + esc(T('This word is not in the lexicons here.', 'Esta palabra no está en los léxicos de aquí.')); return; }
       W.e = e;
       if (e.o) $('sOrig').textContent = e.o;
       $('sMeta').textContent = code + (e.t ? ' · ' + e.t : '');
       var list = lexList(code, me.le);
-      if (!list.length) { $('sBody').textContent = (e.g || ''); return; }
+      if (!list.length) { $('sBody').innerHTML = alsoBar() + esc(e.g || ''); return; }
       var want = store('gw-lex-' + code.charAt(0) + (ES() ? '-es' : ''));
       if (!want && ES()) want = me.le.ts ? 'ts' : 'as';
       W.lexKey = list.some(function (x) { return x[0] === want; }) ? want : list[0][0];
@@ -697,6 +718,8 @@
     popMenu(this, lexList(W.code, W.le).map(function (x) { return [x[0], x[1], x[0] === W.lexKey]; }), function (k) { W.lexKey = k; store('gw-lex-' + W.code.charAt(0) + (ES() ? '-es' : ''), k); renderEntry(); });
   };
   $('sBody').addEventListener('click', function (ev) {
+    var ab = ev.target.closest('button[data-also]');
+    if (ab) { if (ab.getAttribute('data-also') !== W.code) open(W.el, ab.getAttribute('data-also')); return; }
     var a = ev.target.closest('a.r'); if (!a) return;
     var to = { b: +a.getAttribute('data-b'), c: +a.getAttribute('data-c'), v: +a.getAttribute('data-v') };
     // like the app: the verse opens in the pop-up Bible at the top, and the lexicon card stays open under it
@@ -718,6 +741,8 @@
   function vs(r) { return r % 1000; }
   var SEC = [['Law', 1, 5], ['History', 6, 17], ['Poetry', 18, 22], ['Major Prophets', 23, 27], ['Minor Prophets', 28, 39],
     ['Gospels and Acts', 40, 44], ['Pauline Epistles', 45, 57], ['General Epistles', 58, 65], ['Revelation', 66, 66]];
+  var SEC_ES = ['Ley', 'Historia', 'Poesía', 'Profetas mayores', 'Profetas menores', 'Evangelios y Hechos', 'Epístolas paulinas', 'Epístolas generales', 'Apocalipsis'];
+  function secName(k) { return ES() ? SEC_ES[k] : SEC[k][0]; }
   function secOf(b) { for (var i = 0; i < SEC.length; i++) if (b >= SEC[i][1] && b <= SEC[i][2]) return i; return 0; }
   function mcol(depth) { return 'var(--m' + Math.max(1, Math.min(4, depth)) + ')'; }
   var P = null;
@@ -731,17 +756,17 @@
   // the chart: the sections of the Bible, then a section's books (tap a book to keep only its verses). sel = [section, book].
   function chart(box, list, sel) {
     if (sel[0] >= 0) {
-      var path = el('div', 'path'), back = el('button', 'qb', '← Back');
+      var path = el('div', 'path'), back = el('button', 'qb', T('← Back', '← Atrás'));
       back.onclick = function () { if (sel[1] >= 0) sel[1] = -1; else sel[0] = -1; drawPanel(); };
       var shown = list.filter(function (r) { return secOf(bk(r)) === sel[0] && (sel[1] < 0 || bk(r) === sel[1]); }).length;
-      path.appendChild(back); path.appendChild(el('span', '', 'All  ›  ' + SEC[sel[0]][0] + (sel[1] >= 0 ? '  ›  ' + bn(sel[1]) : '') + '  (' + shown + ')'));
+      path.appendChild(back); path.appendChild(el('span', '', T('All', 'Todos') + '  ›  ' + secName(sel[0]) + (sel[1] >= 0 ? '  ›  ' + bn(sel[1]) : '') + '  (' + shown + ')'));
       box.appendChild(path);
     }
     var c1 = el('div', 'chart'); box.appendChild(c1);
     var sc = SEC.map(function () { return 0; }), bc = {};
     list.forEach(function (r) { var s = secOf(bk(r)); sc[s]++; if (s === sel[0]) bc[bk(r)] = (bc[bk(r)] || 0) + 1; });
     if (sel[0] < 0) {
-      sc.forEach(function (n, k) { if (n) c1.appendChild(barRow(SEC[k][0], n, list.length, function () { sel[0] = k; sel[1] = -1; drawPanel(); })); });
+      sc.forEach(function (n, k) { if (n) c1.appendChild(barRow(secName(k), n, list.length, function () { sel[0] = k; sel[1] = -1; drawPanel(); })); });
       return list;
     }
     Object.keys(bc).map(Number).sort(function (a, b) { return a - b; }).forEach(function (b) {
@@ -769,27 +794,28 @@
       Promise.all(Object.keys(need).map(function (b) { return book(+b); })).then(function () {
         rows.forEach(function (x) {
           var r = x[0], raw = ((books[ver + bk(r)] || {})[ch(r)] || {})[vs(r)] || '';
-          x[1].innerHTML = esc(raw).replace(/([^{}]*?)\{(\d+)\}/g, function (all, ph, n) {
-            if (n !== num) return ph;
+          x[1].innerHTML = esc(raw).replace(/([^{}]*?)((?:\{\d+\})+)/g, function (all, ph, g) {
+            if (g.match(/\d+/g).indexOf(num) < 0) return ph;
             var sp = ph.match(/^([\s,.;:!?—–“‘"(\[]*)(.*)$/); return sp[1] + '<mark>' + sp[2] + '</mark>';
           });
         });
       });
       btn.hidden = shown >= ordered.length;
-      btn.textContent = 'Show more (' + (ordered.length - shown) + ' left)';
+      btn.textContent = T('Show more (' + (ordered.length - shown) + ' left)', 'Ver más (quedan ' + (ordered.length - shown) + ')');
     }
     btn.onclick = more; more();
   }
-  function senseNames() { return P.heb ? { t: 'BDB sense' } : { t: 'Thayer’s sense', a: 'Abbott-Smith' }; }
+  function senseNames() { return P.heb ? { t: T('BDB sense', 'Sentido en BDB') } : { t: T('Thayer’s sense', 'Sentido en Thayer'), a: 'Abbott-Smith' }; }
   function drawPanel() {
     var body = $('pBody'), keep = P.keepScroll ? body.scrollTop : 0; body.innerHTML = '';
-    var line = P.list.length + (P.list.length === 1 ? ' verse' : ' verses') + ' for ' + P.code + (P.name ? ' (' + P.name + ')' : '') + ' in the BSB. Tap the chart to narrow them.';
+    var line = ES() ? P.list.length + (P.list.length === 1 ? ' versículo' : ' versículos') + ' con ' + P.code + (P.name ? ' (' + P.name + ')' : '') + ' en la BGW. Toca el gráfico para filtrarlos.'
+      : P.list.length + (P.list.length === 1 ? ' verse' : ' verses') + ' for ' + P.code + (P.name ? ' (' + P.name + ')' : '') + ' in the BSB. Tap the chart to narrow them.';
     body.appendChild(el('p', 'pnote', line));
     var names = senseNames(), opts = Object.keys(names).filter(function (k) { return P.fe[k]; });
     if (opts.length) {
-      var sw = el('div', 'sw'), b1 = el('button', P.grp === 'book' ? 'on' : '', 'Book');
+      var sw = el('div', 'sw'), b1 = el('button', P.grp === 'book' ? 'on' : '', T('Book', 'Libro'));
       b1.onclick = function () { if (P.grp !== 'book') { P.grp = 'book'; P.keepScroll = false; drawPanel(); } };
-      var b2 = el('button', P.grp !== 'book' ? 'on' : ''); b2.innerHTML = esc(P.grp === 'book' ? 'By sense' : names[P.grp]) + '<span class="arr">▼</span>';
+      var b2 = el('button', P.grp !== 'book' ? 'on' : ''); b2.innerHTML = esc(P.grp === 'book' ? T('By sense', 'Por sentido') : names[P.grp]) + '<span class="arr">▼</span>';
       b2.onclick = function (ev) {
         ev.stopPropagation();
         popMenu(b2, opts.map(function (k) { return [k, names[k], k === P.grp]; }), function (k) { P.grp = k; P.open = []; P.sel2 = [-1, -1]; P.keepScroll = false; drawPanel(); });
@@ -816,7 +842,7 @@
     function openOf(l) { for (var i = 0; i < l.length; i++) if (open.indexOf(l[i].n) >= 0 && total(l[i]) > 0) return l[i]; return null; }
     body.appendChild(el('p', 'pnote', who + ' cites ' + (P.list.length - nc) + ' of these ' + P.list.length + ' verses. Tap a sense to open it: a sense with parts (a, b) opens to its parts, and a part opens to its verses and its chart by book.'));
     var top = openOf(lexT.t), ncOpen = nc && open.indexOf(NC) >= 0;
-    if (top || ncOpen) { var bb = el('button', 'qb', '← Back'); bb.onclick = function () { open.pop(); P.sel2 = [-1, -1]; drawPanel(); }; body.appendChild(bb); }
+    if (top || ncOpen) { var bb = el('button', 'qb', T('← Back', '← Atrás')); bb.onclick = function () { open.pop(); P.sel2 = [-1, -1]; drawPanel(); }; body.appendChild(bb); }
     function head(box, badge, label, n, key, depth) {
       var isOpen = open.indexOf(key) >= 0;
       var b = el('button', 'sn d' + depth); if (!n) b.disabled = true;
