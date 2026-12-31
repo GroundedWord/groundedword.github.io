@@ -53,7 +53,7 @@
       <li><b>Downloading books for the library.</b> Books are downloaded from Grounded Word’s pages on GitHub. Like any website, GitHub can see the request (for example your IP address) under <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>. The app sends nothing about you or your study.</li>
       <li><b>Checking for new versions.</b> Each time the app opens, and twice a day in the background, it asks GitHub whether a newer version of Grounded Word has been released. Nothing about you or your study is sent. You can turn the notifications off in <b>Settings › Updates</b>.</li>
       <li><b>Downloading an update</b>, when you tap <b>Update now</b>.</li>
-      <li><b>Study partners, if you use them.</b> Sending to and receiving from your study partners goes through a mailbox at Google Firebase (see below).</li>
+      <li><b>Study partners, if you use them.</b> Sending to and receiving from your study partners goes through a mailbox at Google Firebase, with instant notices through Firebase Cloud Messaging and Grounded Word’s notice server (see below).</li>
       <li><b>Links you choose to open.</b> If you tap a link to a web page, it opens in your browser.</li>
     </ul>
     <p>After your books are downloaded, Grounded Word works fully offline (apart from Study partners, if you use them).</p>
@@ -70,17 +70,25 @@
       <li>Everything you send is sealed on your phone with a key that only you and that partner have. Firebase holds it as unreadable data, with the sender’s random ID and the time, until your partner’s app collects it (usually within the hour), and then it is deleted. We can’t read it, and neither can Google, even if it is never collected.</li>
       <li>A pairing code stays on Firebase for up to 24 hours with the name you chose to show your partner and your phone’s public key, then it is deleted.</li>
       <li>Your list of partners and groups is kept only on your phone. Removing a partner stops anything more being sent either way.</li>
+      <li><b>Instant notices.</b> So your partner hears right away when you send something, your phone gets a push address from Google Firebase Cloud Messaging. That address, with your random ID, is kept on Grounded Word’s own small server at Cloudflare (a Cloudflare Worker), together with a daily count of how many notices you sent, so no one can flood others with notices. The notice itself only says “something new”: the app then collects the sealed message. When you no longer have any partners or groups, the app tells the server to forget your push address.</li>
     </ul>
-    <p>Firebase is run by Google under <a href="https://firebase.google.com/support/privacy">Firebase’s privacy and security terms</a>. If you never add a study partner, the app never contacts Firebase.</p>
+    <p>Firebase is run by Google under <a href="https://firebase.google.com/support/privacy">Firebase’s privacy and security terms</a>, and the notice server runs on Cloudflare under <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a>. If you never add a study partner, the app never contacts Firebase or the notice server.</p>
+    <p>You can delete all of this at any time in the app: <b>Study partners › Delete my sharing data</b>. See <a href="delete-data.html">Delete your data</a>.</p>
+
+    <h2>Report a problem (website)</h2>
+    <p>The online Bible and the Strong’s pages have a <b>Report a problem</b> button. When you tap Send, the form sends what you typed, the kind of problem, the page, verse, word and lexicon you were on, and your email address only if you chose to give one. It goes through Grounded Word’s Cloudflare Worker straight to our email inbox, where we read it to fix the problem and, if you gave your email, to answer you. Your email is never shown on the site or shared. To stop too many reports from one place, the server briefly remembers your IP address in memory (not stored), and the email notes your country. Ask us at any time to delete a report you sent: <a href="mailto:groundedword777@gmail.com">groundedword777@gmail.com</a>.</p>
     <h2>Visit counts on this website</h2>
     <p>To know how many people find this website, it counts visits with GoatCounter, a small counter that uses no cookies and does not follow you to other sites. It counts which page was opened, the site that linked to it, the country, the browser and the screen size, and taps on the <b>Download the app</b> button. GoatCounter keeps only totals (for example “12 visits from Canada today”), not your IP address or anything that identifies you. If your browser sends “Do Not Track”, nothing is counted. The app itself counts nothing.</p>
+
+    <h2>Deleting your data</h2>
+    <p>Everything you write stays on your device, so uninstalling the app (or deleting a note) removes it. The only data kept online is for Study partners, and you can delete it yourself in the app or ask us to. See <a href="delete-data.html">Delete your data</a>.</p>
 
     <h2>Children</h2>
     <p>Grounded Word collects no personal information from anyone, including children.</p>
 
     <h2>Changes</h2>
     <p>If this ever changes, we will update this page and the date below before the app changes.</p>
-    <p style="color:var(--soft)">Last updated: December 12, 2026</p>
+    <p style="color:var(--soft)">Last updated: December 31, 2026</p>
   </div>
 </section>
 
